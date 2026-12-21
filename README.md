@@ -32,6 +32,7 @@
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?style=for-the-badge&logo=opentelemetry&logoColor=white)
 ![Pino](https://img.shields.io/badge/Pino-92A500?style=for-the-badge&logo=node.js&logoColor=white)
 
+```
 ---
 
 ## 🛠️ Tech Stack &amp; Architecture
