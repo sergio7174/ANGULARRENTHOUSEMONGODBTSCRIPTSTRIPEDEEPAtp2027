@@ -18,7 +18,6 @@
     "@angular/platform-browser": "^19.1.0",
     "@angular/platform-browser-dynamic": "^19.1.0",
     "@angular/router": "^19.1.0",
-    "@angular/ssr": "^22.3.0",
     "@nestjs/common": "^12.6.3",
     "@nestjs/core": "^12.6.3",
     "@ng-icons/bootstrap-icons": "^33.2.1",
@@ -33,9 +32,10 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^19.1.8",
+    "@angular-devkit/build-angular": "^19.2.27",
     "@angular/cli": "^19.1.8",
     "@angular/compiler-cli": "^19.1.0",
+    "@angular/ssr": "^19.2.27",
     "@playwright/test": "^1.65.2",
     "@types/jasmine": "~5.1.0",
     "@types/jest": "^30.0.0",
