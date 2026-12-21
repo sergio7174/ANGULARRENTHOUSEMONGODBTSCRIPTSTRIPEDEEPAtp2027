@@ -12,6 +12,7 @@ import {
 } from '@angular/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
+import Aura from '@primeng/themes/aura';
 import { provideToastr } from 'ngx-toastr';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
@@ -32,9 +33,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideAnimationsAsync(),
     provideToastr({ positionClass: 'toast-bottom-right' }),
-    providePrimeNG({
-      ripple: true,
-    }),
+    providePrimeNG({ theme: { preset: Aura } }),
     { provide: ErrorHandler, useClass: GlobalErrorHandler },
   ],
 };
