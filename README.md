@@ -15,6 +15,8 @@
   <a href="#-author">Author</a>
 </p>
 
+---
+
 ![Status project](https://img.shields.io/badge/STATUS-Active%20Development-GREEN?style=for-the-badge)
 
 ## 🔌 Technologies Used ✔️
@@ -32,6 +34,7 @@
 ![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-000000?style=for-the-badge&logo=opentelemetry&logoColor=white)
 ![Pino](https://img.shields.io/badge/Pino-92A500?style=for-the-badge&logo=node.js&logoColor=white)
 
+
 ---
 
 ## 🛠️ Tech Stack &amp; Architecture
@@ -40,6 +43,7 @@
 - **Backend API (`:3001` in `backend/`)**: Node.js &amp; NestJS REST API handling house listings (`houses`), bookings (`booking_details`), owner/tenant/admin workflows, DTO validation (`ValidationPipe`), `MongoId` validation, Stripe Checkout (`POST /api/payments/checkout-session`), raw-body Stripe webhook processing (`POST /api/payments/webhook`), `pino` / `pino-http` structured logging, and OpenTelemetry tracing (`instrumentation.ts`).
 - **Database**: MongoDB managed via **Mongoose** (`@nestjs/mongoose`), storing document collections (`users`, `houses`, `bookingdetails`) with ObjectId references, indexed query fields, and payment tracking fields (`paymentStatus`, `paymentstatus`, `stripeSessionId`, `paidAt`).
 - **End-to-End Testing**: Playwright E2E test suite (`renthouseappsignals/e2e/`) covering auth state, house filtering, booking workflows, Stripe checkout redirects, and API health checks.
+
 
 ---
 
@@ -64,6 +68,7 @@
 <img src="./SYSTEM IMAGES/TENTANTDASHBTRIPEPAYMENTCOMPLETE.jpg" alt="project screenshot15" />
 
 <br>
+
 
 ---
 
