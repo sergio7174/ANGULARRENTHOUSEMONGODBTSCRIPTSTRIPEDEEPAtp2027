@@ -34,7 +34,7 @@
 
 ```
 ---
-
+```
 ## 🛠️ Tech Stack &amp; Architecture
 
 - **Frontend (`:4200` in `renthouseappsignals/`)**: Angular 18 (`standalone: true` components, Angular Signals, `computed()` &amp; `effect()` reactive pipelines, `provideHttpClient(withInterceptors([...]))`), `CheckoutService`, `/booking/success` &amp; `/booking/cancel` routes, `SeoService` dynamic meta/canonical management, Bootstrap / CSS, and `ngx-toastr`.
@@ -42,6 +42,7 @@
 - **Database**: MongoDB managed via **Mongoose** (`@nestjs/mongoose`), storing document collections (`users`, `houses`, `bookingdetails`) with ObjectId references, indexed query fields, and payment tracking fields (`paymentStatus`, `paymentstatus`, `stripeSessionId`, `paidAt`).
 - **End-to-End Testing**: Playwright E2E test suite (`renthouseappsignals/e2e/`) covering auth state, house filtering, booking workflows, Stripe checkout redirects, and API health checks.
 
+```
 ---
 
 ## 📸 Screenshots
