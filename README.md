@@ -15,6 +15,8 @@
   <a href="#-author">Author</a>
 </p>
 
+---
+
 ![Status project](https://img.shields.io/badge/STATUS-Active%20Development-GREEN?style=for-the-badge)
 
 ## 🔌 Technologies Used ✔️
@@ -44,7 +46,7 @@
 
 
 ---
-```text
+
 ## 📸 Screenshots
 
 📸
@@ -67,7 +69,7 @@
 
 <br>
 
-```
+
 ---
 
 ## 🔑 Key Features
