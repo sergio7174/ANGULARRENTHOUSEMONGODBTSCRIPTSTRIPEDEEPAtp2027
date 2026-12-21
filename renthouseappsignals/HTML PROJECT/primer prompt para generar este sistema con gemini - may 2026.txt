@@ -1,0 +1,2 @@
+analiza la siguiente imagen para obtener los elementos de la misma para obtener un archivo html con elementos tales como botones, titulo, subtitulos, otras lineas que se muestren, tambien crea un archivo css con los estilos e introduce la misma imagen como background quitandole todos los elementos de la original
+quitale todos los elementos a esta imagen, y construye un archivo jpg para descargar llamado : meanDasboard01a.jpg 

@@ -1,0 +1,97 @@
+<div class="form-viewport-wrapper">
+  <div class="outer-glass-container">
+    
+    <header class="component-main-header">
+      <h1>Create ADMIN User Form</h1>
+    </header>
+
+    <main class="split-pane-workspace">
+      
+      <section class="pane-element form-workspace-pane">
+        <form [formGroup]="userForm" (ngSubmit)="submitUserForm()" novalidate>
+          
+          <div class="form-input-group">
+            <label for="fullName">Full Professional Name</label>
+            <input type="text" id="fullName" formControlName="fullName" placeholder="Ex: Alex Vance"
+              [ngClass]="{'input-error-state': userForm.get('fullName')?.touched && userForm.get('fullName')?.invalid}">
+            <div class="error-feedback-msg" *ngIf="userForm.get('fullName')?.touched && userForm.get('fullName')?.invalid">
+              Full name parameter validation requires a minimum length threshold of 3 letters.
+            </div>
+          </div>
+
+          <div class="form-input-group">
+            <label for="email">Corporate Email Address</label>
+            <input type="email" id="email" formControlName="email" placeholder="alex.vance@rentcontrol.com"
+              [ngClass]="{'input-error-state': userForm.get('email')?.touched && userForm.get('email')?.invalid}">
+            <div class="error-feedback-msg" *ngIf="userForm.get('email')?.touched && userForm.get('email')?.invalid">
+              Please declare a structurally valid unique email coordinate mapping index.
+            </div>
+          </div>
+
+          <div class="form-input-group">
+            <label for="ide">System User Identification (IDE)</label>
+            <input type="text" id="ide" formControlName="ide" placeholder="Ex: ADM-90210"
+              [ngClass]="{'input-error-state': userForm.get('ide')?.touched && userForm.get('ide')?.invalid}">
+            <div class="error-feedback-msg" *ngIf="userForm.get('ide')?.touched && userForm.get('ide')?.invalid">
+              IDE token string field identification requires an alphanumeric alphanumeric context pattern map.
+            </div>
+          </div>
+
+          <div class="form-input-group">
+            <label for="password">Cryptographic Account Password</label>
+            <input type="password" id="password" formControlName="password" placeholder="••••••••••••"
+              [ngClass]="{'input-error-state': userForm.get('password')?.touched && userForm.get('password')?.invalid}">
+            <div class="error-feedback-msg" *ngIf="userForm.get('password')?.touched && userForm.get('password')?.invalid">
+              Password elements mandate a core security composition baseline of 6 character items minimum.
+            </div>
+          </div>
+
+          <div class="form-input-group">
+            <label for="phoneNumber">Direct Telephone Coordinates</label>
+            <input type="tel" id="phoneNumber" formControlName="phoneNumber" placeholder="+1 (555) 019-2834"
+              [ngClass]="{'input-error-state': userForm.get('phoneNumber')?.touched && userForm.get('phoneNumber')?.invalid}">
+            <div class="error-feedback-msg" *ngIf="userForm.get('phoneNumber')?.touched && userForm.get('phoneNumber')?.invalid">
+              Provide an explicitly complete numeric context target phone string routing mapping.
+            </div>
+          </div>
+
+          <div class="form-input-group image-upload-group">
+            <label>Profile Avatar Branding Picture Asset</label>
+            <div class="custom-file-uploader" [ngClass]="{'uploader-error-state': userForm.get('image')?.touched && userForm.get('image')?.invalid}">
+              <input type="file" id="imageUpload" accept="image/*" (change)="onFileSelected($event)">
+              <label for="imageUpload" class="uploader-trigger-label">
+                <span class="upload-icon">📷</span>
+                {{ userForm.get('image')?.value ? userForm.get('image')?.value : 'Select Profile Image Element Asset' }}
+              </label>
+            </div>
+            
+            <div class="micro-preview-viewport" *ngIf="imagePreview()">
+              <img [src]="imagePreview()" alt="Admin Identity Preview Graphic Layer">
+              <span class="preview-tag">Live Preview Token</span>
+            </div>
+            
+            <div class="error-feedback-msg" *ngIf="userForm.get('image')?.touched && userForm.get('image')?.invalid">
+              Uploading a reference target identity graphics asset file element is required.
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" class="btn-dashboard-submit" [disabled]="isSubmitting()">
+              <span *ngIf="!isSubmitting()">Commit User Entry Document</span>
+              <span *ngIf="isSubmitting()" class="spinner-inline-text">Writing MongoDB Assets Cluster Pipeline...</span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <section class="pane-element graphic-presentation-sidebar">
+        <div class="sidebar-text-overlay">
+          <h3>Administrative Console Identity Allocation Engine</h3>
+          <p>System credentials committed inside this container partition are globally initialized with structural high-level absolute root 'Admin' authorization role constraints across target modules automatically.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>

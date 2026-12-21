@@ -1,0 +1,36 @@
+
+body, html { 
+  height: 100%; 
+  margin: 0; 
+  background-color: #91A3B0
+}
+
+.bg-color{ background-color: #91A3B0 !important; }
+.bg-color-form{ background-color: #E5E4E2 !important;
+                border-radius: 20px; }
+.noBorder{ border: none !important; }
+
+.bg-image-side { 
+    background-image: url('/images/auth/login/background.jpg'); 
+    background-size: cover; 
+    background-position: center;
+    width: 55%;
+    height: 30.5em;
+    margin-top: 1.9em;
+    margin-bottom: 2em;
+    border-radius: 20px;
+}
+.form-side { 
+   height: 34em;
+
+}
+
+
+.testimonial-card { 
+    position: relative;
+    bottom: -8em;
+    background: rgba(255, 255, 255, 0.2); 
+    backdrop-filter: blur(15px); 
+    max-width: 600px; 
+}
+@media (max-width: 575px) { .bg-image-side { display: none !important; } }

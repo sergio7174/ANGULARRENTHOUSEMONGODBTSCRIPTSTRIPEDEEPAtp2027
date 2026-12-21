@@ -1,0 +1,344 @@
+:host {
+  /* System Structural Dashboard Colors */
+  --primary-dark: #0f172a;       /* Slate 900 */
+  --primary-brand: #4f46e5;      /* Indigo 600 */
+  --text-main: #334155;          /* Slate 700 */
+  --border-light: #e2e8f0;       /* Slate 200 */
+  --glass-panel: rgba(255, 255, 255, 0.96);
+  
+  /* Task Status Execution Color Matrix mapping */
+  --status-in-progress: #3b82f6; /* Blue 500 */
+  --status-completed: #10b981;   /* Emerald 500 */
+  --status-rejected: #ef4444;    /* Red 500 */
+  --status-pending: #f59e0b;     /* Amber 500 */
+  --status-none: #64748b;        /* Slate 500 */
+}
+
+/* Outer Wrapper Context Box utilizing explicit modern house wallpaper */
+.admin-dashboard-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Matte overlay to guard typography readability specs */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: 1;
+}
+
+/* Glassmorphism Surface Container Panel */
+.main-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  background: var(--glass-panel);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem; /* Clear structural section separation spacing */
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-sizing: border-box;
+}
+
+/* Section 1: Header Context - Absolute Center Axis */
+.dashboard-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-header h1 {
+  color: var(--primary-dark);
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 auto;
+  padding-bottom: 0.85rem;
+  position: relative;
+  text-align: center;
+}
+
+/* Premium gradient alignment underline map */
+.dashboard-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--primary-brand), transparent);
+  border-radius: 2px;
+}
+
+/* Section 2: Premium UI Console Search Elements */
+.search-panel {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.search-grid {
+  display: flex;
+  gap: 2rem;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.form-group input:focus {
+  border-color: var(--primary-brand);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* Section 3: Data Ledger - Dual-Axis Fluid Scrolling Framework */
+.table-scroll-container {
+  max-height: 640px;       /* Forces strict height boundary rule mapping to display exactly 15 item limits */
+  overflow-y: auto;        /* Activates native fluid vertical scroll parameters */
+  overflow-x: auto;        /* Dynamic safety override: forces side scrollbars on narrow device sizes */
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: #ffffff;
+  width: 100%;
+}
+
+/* Webkit Smooth Tracking Scrollbar Controls */
+.table-scroll-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.table-scroll-container::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+.table-scroll-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 100px;
+}
+.table-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Data Presentation Table Matrix */
+.modern-flex-table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  min-width: 1100px;       /* Stabilizes horizontal dimension rendering context to protect structure */
+}
+
+/* Column Title Table Headers - Sticky and Geometrically Centered */
+.modern-flex-table th {
+  background: #f1f5f9;
+  color: var(--primary-dark);
+  padding: 1.25rem 1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: sticky;
+  top: 0;                  /* Affixes headers to the top during vertical browse navigation */
+  z-index: 10;
+  border-bottom: 2px solid var(--border-light);
+  text-align: center;      /* Centers every header column title horizontally */
+  vertical-align: middle;  /* Centers every header column title vertically */
+}
+
+/* Data Table Target Width Allocations */
+.modern-flex-table th:first-child, .modern-flex-table td:first-child { width: 140px; }
+.modern-flex-table th:nth-child(2), .modern-flex-table td:nth-child(2) { width: 110px; }
+.modern-flex-table th:nth-child(3), .modern-flex-table td:nth-child(3) { width: 140px; }
+.modern-flex-table th:nth-child(5), .modern-flex-table td:nth-child(5) { width: 160px; }
+.modern-flex-table th:last-child, .modern-flex-table td:last-child { width: 140px; }
+
+/* Table Information Row Coordinates - Perfectly Centered */
+.modern-flex-table td {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid #f8fafc;
+  color: var(--text-main);
+  text-align: center;      /* Centers database values horizontally across all column coordinates */
+  vertical-align: middle;  /* Centers database values vertically across all column coordinates */
+  transition: background-color 0.15s ease;
+}
+
+/* Zebra Striping Configuration Layers */
+.modern-flex-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+.modern-flex-table tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* Specialized Content Cells formatting rules */
+.highlight-code-cell {
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.text-description-cell {
+  text-align: left !important; /* Left alignment override to make the 100-character descriptive message readable */
+  font-size: 0.9rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* Task Status Badges Component Arrays */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 auto;
+}
+
+.badge.in-progress { background: #eff6ff; color: var(--status-in-progress); border: 1px solid #bfdbfe; }
+.badge.completed   { background: #ecfdf5; color: var(--status-completed); border: 1px solid #a7f3d0; }
+.badge.rejected    { background: #fef2f2; color: var(--status-rejected); border: 1px solid #fca5a5; }
+.badge.pending     { background: #fffbeb; color: var(--status-pending); border: 1px solid #fde68a; }
+.badge.none        { background: #f8fafc; color: var(--status-none); border: 1px solid #cbd5e1; }
+
+/* Administrative Action Trigger Element */
+.btn-delete {
+  background-color: #ffffff;
+  color: var(--status-rejected);
+  border: 1px solid #fca5a5;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: all 0.2s ease-in-out;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.btn-delete:hover {
+  background-color: var(--status-rejected);
+  color: #ffffff;
+  border-color: var(--status-rejected);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.no-records {
+  text-align: center;
+  padding: 4rem !important;
+  color: #64748b;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* Section 4: Centered Footer Pagination Segment */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+  margin-top: auto;
+  width: 100%;
+}
+
+.btn-page {
+  background: var(--primary-brand);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.15);
+  transition: all 0.2s ease;
+}
+
+.btn-page:hover:not(:disabled) {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+.btn-page:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.page-info {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Responsive Structural Queries & Breakpoints Mapping */
+
+/* --- Tablet Devices Viewports --- */
+@media (max-width: 1024px) {
+  .admin-dashboard-wrapper { padding: 2rem 1rem; }
+  .main-container { padding: 1.75rem; gap: 1.5rem; }
+  .dashboard-header h1 { font-size: 2rem; }
+  .modern-flex-table { min-width: 1000px; } /* Secures the horizontal scrolling limit anchor */
+}
+
+/* --- Smart Mobile Interfaces --- */
+@media (max-width: 768px) {
+  .admin-dashboard-wrapper { padding: 1rem 0.5rem; }
+  .main-container { padding: 1.25rem; border-radius: 12px; }
+  .dashboard-header h1 { font-size: 1.6rem; }
+  .dashboard-header h1::after { left: 10%; width: 80%; }
+  .search-grid {
+    flex-direction: column; /* Stack input groups vertically on small screen constraints */
+    gap: 1rem;
+  }
+  .search-panel { padding: 1rem; }
+  .modern-flex-table { min-width: 950px; } /* Ensures the framework scrolls rather than compacting columns */
+  .modern-flex-table th, .modern-flex-table td { padding: 1rem 0.75rem; font-size: 0.9rem; }
+}

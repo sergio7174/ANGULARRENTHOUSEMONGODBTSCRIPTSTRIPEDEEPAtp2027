@@ -1,0 +1,75 @@
+<div class="owner-dashboard-wrapper">
+  <div class="blur-overlay">
+    
+    <header class="dashboard-header-panel">
+      <h1 style="text-align: center;">{{ mainDashboardTitle }}</h1>
+      <p class="panel-meta-subtitle" style="text-align: center;">Browse premium vacancies or track active leases and operational support statuses.</p>
+    </header>
+
+    <main class="workspace-flex-grid">
+     <div class="owner-account-wrapper">
+    <div class="blur-overlay">
+        <header class="account-header">
+            <h2 style="text-align: center; color: rgb(230, 161, 14);">Owner Account View</h2>
+        </header>    
+            <div class="financial-summary">
+                <!--<div class="stat-card"><h3>Total Houses</h3><p>{{ totalHouses }}</p></div>
+                <div class="stat-card"><h3>Total Monthly Rent</h3><p>{{ totalMonthlyPayment | currency:'USD' }}</p></div>
+            </div>-->
+            <div class="stat-card"><h3>Total Houses Rented:   {{ totalHouses }}</h3></div>
+            <div class="stat-card"><h3>Total Monthly Rent:   {{ totalMonthlyPayment | currency:'USD' }}</h3></div>
+            </div>
+           
+        <div *ngIf="rentedHouses.length < 1" class="empty-state">Not data found by this user</div>
+
+        <div class="table-viewport" *ngIf="rentedHouses.length > 0">
+            <table class="account-table">
+                <thead>
+                    <tr>
+                        <th>House Code</th>
+                        <th>Rent Price</th>
+                        <th>Days Left</th>
+                        <th>Total/Month</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let house of paginatedHouses">
+                        <td>{{ house.houseCode }}</td>
+                        <td>{{ house.RentPrice | currency:'USD' }}</td>
+                        <td>{{ house.leftdays }}</td>
+                        <td>{{ house.RentPrice | currency:'USD' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+              <hr/>
+             <button class="btn-primary" (click)="generateReport()">Generate Report (PDF)</button>
+        </div>
+
+        <!-- maintenance request block -->
+
+        <div class="table-viewport" *ngIf="rentedHouses.length > 0">
+            <h2 style="text-align: center; color: rgb(230, 161, 14);">Maintenance Requests</h2>
+            <br/>
+            <br/>
+            <table class="account-table">
+                <thead>
+                    <tr><th>House Code</th><th>Request Details</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let house of paginatedHouses">
+                        <td>{{ house.houseCode }}</td>
+                        <td>{{ house.maintenaceRequest || 'None' }}</td>
+                        <td><span class="status-badge">{{ house.maintenaceRequestStatus }}</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+        <!-- end maintenance request block -->
+    </div>
+</div>
+
+    </main>
+  </div>
+</div>

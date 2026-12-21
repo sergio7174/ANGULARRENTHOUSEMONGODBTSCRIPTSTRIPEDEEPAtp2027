@@ -1,0 +1,12 @@
+@if (showOwnerMenu) 
+{ <app-topownermenu></app-topownermenu>}
+@if (showAdminMenu) 
+{ <app-topadminmenu></app-topadminmenu>}
+@if (showTenantMenu) 
+{ <app-toptenantmenu></app-toptenantmenu>}
+
+<main class="main">
+  <router-outlet></router-outlet>
+</main>
+<app-about></app-about>
+<app-footer></app-footer>

@@ -1,0 +1,407 @@
+/* Wrapper Maestro: Modern House Background Image Injection */
+.list-houses-wrapper {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Dark contrast overlay layer behind glass panels */
+.background-blur-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1;
+}
+
+/* Premium Workspace Container (Glassmorphism layout card) */
+.workspace-container {
+    width: 100%;
+    max-width: 1300px;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+    color: #f8fafc;
+    position: relative;
+    z-index: 2;
+}
+
+/* Header Section */
+.header-block {
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 15px;
+}
+
+.header-block h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin: 0 0 6px 0;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.meta-owner-tag {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+}
+
+.meta-owner-tag span {
+    color: #38bdf8;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   MAIN ELEMENT 1: Scrollable House Area with Strict Vertical Scrollbar
+   ========================================================================== */
+.table-scroll-viewport {
+    max-height: 640px; /* Locks height to fit up to 10 limit items on page view safely */
+    overflow-y: scroll; /* Forces vertical scrolling bar */
+    padding-right: 12px;
+    margin-bottom: 25px;
+}
+
+/* Custom Scrollbar Styling optimized for Windows 10 Environments */
+.table-scroll-viewport::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-scroll-viewport::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+    border-radius: 8px;
+}
+
+.table-scroll-viewport::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.4);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.table-scroll-viewport::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.7);
+}
+
+/* Flexbox items structured specifically at 3 elements per line */
+.houses-flex-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+/* Mongoose individual Document Cards */
+.house-card {
+    flex: 1 1 calc(33.333% - 16px); /* 3 cards per line algorithm */
+    min-width: 310px;
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.house-card:hover {
+    transform: translateY(-4px);
+    border-color: #6366f1;
+}
+
+/* Thumbnail */
+.card-thumbnail {
+    height: 180px;
+    position: relative;
+    background: #0f172a;
+}
+
+.card-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Badges for Mongoose Boolean "booked" options */
+.status-badge {
+    /*position: absolute;
+    top: 15px;
+    right: 15px;*/
+    margin-left: 4em;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.vacant {
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid #22c55e;
+    color: #4ade80;
+}
+
+.status-badge.booked {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid #ef4444;
+    color: #f87171;
+}
+
+/* Card Body Context */
+.card-content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.price-tag {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.price-tag span {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.code-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.location-info {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+}
+
+.rooms-counter {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   MAIN ELEMENT 2: Action Buttons Layout (Edit / Delete)
+   ========================================================================== */
+.card-actions-footer {
+    display: flex;
+    gap: 12px;
+    padding: 0 20px 20px 20px;
+}
+
+.btn-action {
+    flex: 1;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-action.edit {
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid #6366f1;
+    color: #818cf8;
+}
+
+.btn-action.edit:hover {
+    background: #6366f1;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+}
+
+.btn-action.delete {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    color: #f87171;
+}
+
+.btn-action.delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+}
+
+/* Pagination Row Styling */
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-page {
+    min-width: 90px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-page:hover:not(:disabled) {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+}
+
+.btn-page:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.pagination-status {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    padding: 0 12px;
+}
+
+/* Auxiliary States Styles */
+.loading-state, .empty-state {
+    width: 100%;
+    text-align: center;
+    padding: 50px 0;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES (Handling Breakpoints Fluidly)
+   ========================================================================== */
+
+/* Tablet Optimization (Alters layout view from 3 down to 2 items per row) */
+@media (max-width: 1024px) {
+    .house-card {
+        flex: 1 1 calc(50% - 12px);
+    }
+}
+
+/* Mobile Smartphone Layout Optimization (Collapses into 1 item per row) */
+@media (max-width: 680px) {
+    .workspace-container {
+        padding: 20px;
+    }
+
+    .house-card {
+        flex: 1 1 100%;
+    }
+
+    .header-block h2 {
+        font-size: 1.6rem;
+    }
+    
+    .table-scroll-viewport {
+        max-height: 500px;
+        padding-right: 4px;
+    }
+}
+
+/* Search Bar */
+.wrapper {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 80px;
+    padding: 10px 20px;
+    background-color:rgb(9, 100, 128);
+    z-index: 100;
+    color: var(--text-color);
+    position: relative;
+    top: 0px;
+    left: 5px;
+    /*@media (min-width: 760px) {padding: 10px 30px;}*/
+   @media (max-width: 760px) {flex-direction: column;}
+    }
+
+.search-group {
+    height: 100%;
+    width: 20%;
+    display: none;
+    align-items: center;
+    margin-left: 0em !important;
+    @media (min-width: 760px) {
+    display: flex;
+    margin-left: -40px;}
+    
+    }
+    
+    .search-input {
+    width: 100%;
+    width: 40%;
+    height: var(--search-input-height);
+    height: 2.8em;
+    border-radius: 30px;
+    outline: none;
+    border: none;
+    padding-left: 30px;
+    padding-left: 3em;
+    padding-right: 60px;
+    margin-left: 2cqb;
+    @media (min-width: 760px) {
+    width: 600px;
+    }
+    }
+    .search-icon-wrapper {
+    background-color: var(--main-color);
+    border-top-right-radius: 30px;
+    border-bottom-right-radius: 30px;
+    height:2.8em;
+    width: calc(var(--search-input-height) + 10px);
+    
+    margin-left: calc(-1 * var(—search-input-height) + 10px);
+    position: relative;
+    left: -1em;
+    
+    
+    
+    }
+    .search-icon {
+    width: 100%;
+    width: 3em;
+    height: 100%;
+    height: 3em;
+
+    object-fit: contain;
+    padding: 11px;
+    cursor: pointer;
+    }
+    .mobile {
+    display: flex;
+    width: 100%;
+    padding-top: 2px;
+    @media (min-width: 760px) {
+    display: none;
+    }}

@@ -1,0 +1,99 @@
+   <!-- renthouseappsignals/src/app/components/auth/login/login.component.html -->  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RentControl | Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid h-100 p-0">
+        <div class="row h-100 g-0">
+            <!-- Left Side: Login Form -->
+            <div class="col-lg-5 d-flex align-items-center justify-content-center bg-color form-side">
+                <div class="w-75 bg-color-form m-2 p-2">
+                    <div class="mt-2" id="notamember">
+                         &nbsp; &nbsp; <a routerLink="/" style="color: crimson; font-weight: bold;" id="gobackr">Back?</a>
+                    </div>
+                    <div class="d-flex flex-row justify-content-center align-items-center mt-3">
+                      <strong>RentControl &nbsp;&nbsp;</strong>
+                      <img class="img-fluid rounded-3" src="/images/mainownerpage/ownerimage01.png" alt="Owner-login-image"  width="90em" height="90em">
+                    </div>
+                   
+                    <div class="d-flex flex-column justify-content-center align-items-center text-center">
+                      <h2 class="fw-bold">Welcome Back {{this.OptionSelected}}</h2>
+                      <h6 class="text-muted">Enter your credentials to manage your premium assets.</h6>  
+                    </div>
+                    
+
+                    <form [formGroup]="form" (ngSubmit)="login()" autocomplete="off">
+
+                        <!-- Email block-->
+                        <div class="mb-3">
+                            <label class="form-label"><ng-icon name="bootstrapMailbox2Flag" size="22px"/> &nbsp; Email Address</label>
+                            <input type="email" name="email" class="form-control py-3" 
+                            id="email"
+                            formControlName="email" autocomplete="off"
+                            placeholder="alex.sterling@corporate.com">
+                           
+                            @if(form.get('email')?.hasError('required')&&form.get('email')?.touched){
+                                <div class="form-error">
+                                    <span class="text-danger">Email is required*</span>
+                                </div>
+                            }
+                            
+                        </div>
+                        <!-- Password block-->
+                        <div class="mb-3 password-block">
+                            <div class="d-flex justify-content-between">
+                                <label for="password" id="password" class="form-label"><ng-icon name="bootstrapKeyFill" size="22px" /> &nbsp; Password</label>
+                                <a href="#" class="text-decoration-none">Forgot password?</a>
+                            </div>
+                            
+                            <p-password 
+                              
+                              class="p-password form-control noBorder"
+                              formControlName="password"
+                              [feedback]="false"
+                              [toggleMask]="true"
+                              inputId="password"
+                              inputStyleClass="w-full noBorder"
+                              
+                            />
+                            
+                            @if(form.get('password')?.hasError('required')&&form.get('password')?.touched){
+                                <div class="form-error">
+                                    <span class="text-danger">Password is required*
+
+                                    </span>
+                                </div>
+                            } 
+                        </div> 
+                        @if (this.haveAdmin=='NoAdmin') {                
+                        <div class="mt-2" id="notamember">
+                            Not Account? &nbsp; &nbsp; <a routerLink="/register" style="color: crimson; font-weight: bold;" id="goregister">Register</a>
+                        </div>
+                        } 
+                        <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 mt-3" id="btnLogin" [disabled]="form.invalid">Secure Sign In</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Side: Background + Testimonial Card -->
+            <div class="col-lg-7 d-flex align-items-center justify-content-center bg-image-side">
+                <div class="testimonial-card p-4 rounded-4 shadow-lg text-white">
+                    <p class="fs-4">"RentControl has redefined how we monitor our global luxury portfolio. The clarity is unparalleled."</p>
+                    <div class="d-flex align-items-center mt-3">
+                        <div class="rounded-circle bg-secondary me-3" style="width: 50px; height: 50px;"></div>
+                        <div>
+                            <strong class="d-block">Julian Vane</strong>
+                            <small>Director of Operations, Vane Estates</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

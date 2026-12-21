@@ -1,0 +1,252 @@
+<!-- renthouseappsignals/src/app/components/agent/agent-hitl-panel/agent-hitl-panel.component.html -->
+<section aria-label="HouseRenting Agent HITL Workflow">
+  <form (ngSubmit)="handleStartRun()">
+    <div>
+      <div>
+        <label for="houseCode">House Code</label>
+        <input
+          id="houseCode"
+          name="houseCode"
+          type="text"
+          placeholder="Enter house code from houses list..."
+          [(ngModel)]="houseCode"
+          (ngModelChange)="onBookingContextChange()"
+          [disabled]="submitting() || deciding()"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="checkIn">Check-In</label>
+        <input
+          id="checkIn"
+          name="checkIn"
+          type="date"
+          [(ngModel)]="checkIn"
+          (ngModelChange)="onBookingContextChange()"
+          [disabled]="submitting() || deciding()"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="checkOut">Check-Out</label>
+        <input
+          id="checkOut"
+          name="checkOut"
+          type="date"
+          [(ngModel)]="checkOut"
+          (ngModelChange)="onBookingContextChange()"
+          [disabled]="submitting() || deciding()"
+          required
+        />
+      </div>
+    </div>
+
+    <div>
+      <div>
+        <label for="prompt">Agent Prompt</label>
+        <button
+          type="button"
+          (click)="resetPromptFromFields()"
+          [disabled]="submitting() || deciding()"
+        >
+          Sync From Fields
+        </button>
+      </div>
+      <textarea
+        id="prompt"
+        name="prompt"
+        [(ngModel)]="prompt"
+        (ngModelChange)="onPromptInput()"
+        [disabled]="submitting() || deciding()"
+        required
+      ></textarea>
+    </div>
+
+    <button
+      type="submit"
+      [disabled]="submitting() || deciding() || !houseCode.trim() || !prompt.trim()"
+    >
+      {{ submitting() ? 'Starting Run...' : 'Start Agent Run' }}
+    </button>
+  </form>
+
+  @if (error(); as errMsg) {
+    <div role="alert">{{ errMsg }}</div>
+  }
+
+  <div aria-label="Pending Approvals Queue">
+    <div>
+      <h3>Pending Approvals ({{ pendingQueue().length }})</h3>
+      <button
+        type="button"
+        (click)="loadPendingApprovals()"
+        [disabled]="loadingPending() || deciding()"
+      >
+        {{ loadingPending() ? 'Refreshing...' : 'Refresh Queue' }}
+      </button>
+    </div>
+
+    @if (pendingQueue().length === 0) {
+      <p>No pending approvals in queue.</p>
+    } @else {
+      <ul>
+        @for (item of pendingQueue(); track item.id) {
+          <li>
+            <span>
+              <strong>{{ item.toolName }}</strong> — {{ item.actionSummary }}
+            </span>
+            <button
+              type="button"
+              (click)="selectPendingApproval(item)"
+              [disabled]="deciding() || loadingRun()"
+            >
+              {{ activeApproval()?.id === item.id ? 'Reviewing' : 'Review' }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  @if (activeApproval(); as approval) {
+    <div role="region" aria-label="Human Approval Required">
+      <h3>Human Approval Required</h3>
+      <p>
+        <strong>Tool:</strong> {{ approval.toolName }} — {{ approval.actionSummary }}
+      </p>
+      <pre>{{ formatOutput(approval.proposedPayload) }}</pre>
+
+      <div>
+        <label for="decisionNote">Decision Note (optional)</label>
+        <input
+          id="decisionNote"
+          name="decisionNote"
+          type="text"
+          [(ngModel)]="decisionNote"
+          [disabled]="deciding()"
+          placeholder="Add reason or confirmation note..."
+        />
+      </div>
+
+      <div>
+        <button
+          type="button"
+          (click)="handleDecision('approve')"
+          [disabled]="deciding()"
+        >
+          {{ deciding() ? 'Submitting...' : 'Approve & Resume' }}
+        </button>
+        <button
+          type="button"
+          (click)="handleDecision('reject')"
+          [disabled]="deciding()"
+        >
+          {{ deciding() ? 'Submitting...' : 'Reject' }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <div aria-label="Recent Agent Runs">
+    <div>
+      <h3>
+        Recent Runs ({{ filteredRecentRuns().length }} / {{ recentRuns().length }})
+      </h3>
+      <button
+        type="button"
+        (click)="loadRecentRuns()"
+        [disabled]="loadingRuns() || deciding()"
+      >
+        {{ loadingRuns() ? 'Refreshing...' : 'Refresh Runs' }}
+      </button>
+    </div>
+
+    <div role="group" aria-label="Filter recent runs by status">
+      @for (status of runStatusFilters; track status) {
+        <button
+          type="button"
+          (click)="setRunStatusFilter(status)"
+          [attr.aria-pressed]="runStatusFilter() === status"
+          [disabled]="deciding()"
+        >
+          {{ formatStatusLabel(status) }}
+        </button>
+      }
+    </div>
+
+    @if (filteredRecentRuns().length === 0) {
+      <p>
+        @if (runStatusFilter() === 'all') {
+          No agent runs yet.
+        } @else {
+          No runs match status "{{ formatStatusLabel(runStatusFilter()) }}".
+        }
+      </p>
+    } @else {
+      <ul>
+        @for (item of filteredRecentRuns(); track item.id) {
+          <li>
+            <span>
+              <strong>{{ item.status }}</strong> — {{ item.prompt }}
+            </span>
+            <button
+              type="button"
+              (click)="selectRecentRun(item)"
+              [disabled]="deciding() || loadingRun()"
+            >
+              {{ run()?.id === item.id ? 'Viewing' : 'Inspect' }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <div>
+    @if (loadingRun()) {
+      <p>Loading run details...</p>
+    }
+
+    @if (run(); as currentRun) {
+      <div>
+        <h4>Run Status: {{ currentRun.status }}</h4>
+        <p><strong>Run ID:</strong> {{ currentRun.id }}</p>
+        <p><strong>Thread ID:</strong> {{ currentRun.threadId }}</p>
+
+        @if (currentRun.error) {
+          <div role="alert">{{ currentRun.error }}</div>
+        }
+
+        <div>
+          <h4>Step Traces ({{ currentRun.steps.length }})</h4>
+          @if (currentRun.steps.length === 0) {
+            <p>No recorded steps yet.</p>
+          } @else {
+            <ol>
+              @for (step of currentRun.steps; track step.stepIndex) {
+                <li>
+                  <strong>[{{ step.stepIndex }}] {{ step.nodeOrAgent }}</strong>
+                  @if (step.toolName) {
+                    <span> ({{ step.toolName }})</span>
+                  }
+                  <div>{{ step.summary }}</div>
+                </li>
+              }
+            </ol>
+          }
+        </div>
+
+        @if (currentRun.output !== null && currentRun.output !== undefined) {
+          <div>
+            <h4>Run Output</h4>
+            <pre>{{ formatOutput(currentRun.output) }}</pre>
+          </div>
+        }
+      </div>
+    } @else if (!loadingRun()) {
+      <p>Start a new run or inspect a run from history to view step traces.</p>
+    }
+  </div>
+</section>

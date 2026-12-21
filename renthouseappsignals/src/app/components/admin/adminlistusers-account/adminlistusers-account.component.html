@@ -1,0 +1,93 @@
+   <!-- renthouseappsignals/src/app/components/admin/adminlistusers-account/adminlistusers-account.component.html -->  
+<div class="admin-dashboard-wrapper">
+  <div class="overlay"></div>
+  
+  <div class="main-container">
+    <header class="dashboard-header">
+      <h1>List Admin Users Account</h1>
+    </header>
+
+    <section class="search-panel">
+      <div class="search-grid">
+        <div class="form-group">
+          <label>Global Live Search</label>
+          <input type="text" [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event); currentPage.set(1)" placeholder="Search by name, email, or house code...">
+        </div>
+        <div class="form-group">
+          <label>Account Role Filter</label>
+          <select [ngModel]="filterRole()" (ngModelChange)="filterRole.set($event); currentPage.set(1)">
+            <option value="all">All Account Roles</option>
+            <option value="owner">Owners (Leasing Agents)</option>
+            <option value="tenant">Tenants (Occupants)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-scroll-container">
+      <table class="modern-flex-table">
+        <thead>
+          <tr>
+            <th>House Image</th>
+            <th>Full Name</th>
+            <th>Email Coordinates</th>
+            <th>Account Status Type</th>
+            <th>Assigned House Code</th>
+            <th>Monthly Rent Price</th>
+            <th>Volume Leased/Booked</th>
+            <th>Total Balance Gross</th>
+            <th>System Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let acc of paginatedUserAccounts()">
+            <td data-label="User Image">
+              <div class="cell-avatar-wrapper">
+                <img [src]="acc.userImage ? (baseUrl + acc.userImage) : 'assets/fallback-avatar.png'" alt="User Profile">
+              </div>
+            </td>
+            <td data-label="Full Name" class="bold-text-cell">{{ acc.fullName }}</td>
+            <td data-label="Email Coordinates">{{ acc.email }}</td>
+            <td data-label="Account Status Type">
+              <span class="role-badge" [ngClass]="acc.role.toLowerCase()">
+                {{ acc.role }}
+              </span>
+            </td>
+            <td data-label="Assigned House Code" class="highlight-code-cell">{{ acc.houseCode }}</td>
+            <td data-label="Monthly Rent Price" class="numeric-cell">${{ acc.rentPrice | number:'1.2-2' }}</td>
+            <td data-label="Volume Leased/Booked" class="bold-text-cell">{{ acc.totalPropertiesCount }} Properties</td>
+            <td data-label="Total Balance Gross" class="numeric-cell total-amount-highlight">
+              ${{ acc.totalAccountAmount | number:'1.2-2' }}
+            </td>
+            <td data-label="System Actions">
+              <div class="action-btn-group">
+                <a class="btn-action btn-edit" [routerLink]="['/admin/owneredithouse', acc.houseCode]">
+                  Edit
+                </a>
+                <!--<button class="btn-action btn-delete" (click)="deleteUserAccountRecord(acc.rawBookingId)">
+                  Delete
+                </button>-->
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedUserAccounts().length === 0">
+            <td colspan="9" class="no-records">
+              No compiled financial user account matrices found matching specifications.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="pagination-container">
+      <button class="btn-page" [disabled]="currentPage() === 1" (click)="changePage(currentPage() - 1)">
+        Previous
+      </button>
+      <span class="page-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <button class="btn-page" [disabled]="currentPage() === totalPages()" (click)="changePage(currentPage() + 1)">
+        Next
+      </button>
+    </footer>
+  </div>
+</div>

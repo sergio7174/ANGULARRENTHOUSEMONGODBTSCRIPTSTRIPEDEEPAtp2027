@@ -1,0 +1,115 @@
+<div class="list-houses-wrapper">
+    <div class="background-blur-overlay"></div>
+    
+    <main class="workspace-container">
+      
+      <header class="header-block">
+        <h2>{{ sectionTitle }}</h2>
+        <div class="meta-owner-tag">
+          Current Workspace Identity: <span>{{ ownerId }}</span>
+        </div>
+      </header>
+  
+      <div *ngIf="isLoading" class="loading-state">
+        <p>Querying Mongoose cluster and filtering target data documents...</p>
+      </div>
+  
+       <!-- Search bar --------------------------------------------------->
+
+<div class="wrapper">
+    <div class="search-group">
+      <input type="search" class="search-input" [(ngModel)]="searchTerm" placeholder="Search by Code or Category" />
+      <div class="search-icon-wrapper link">
+      <img src="images/icons/search.png" alt="Search" class="search-icon" />
+    </div>
+  </div>
+</div>
+<br/>
+    <!-- end Search bar ------------------------------------------------>
+
+
+      <div class="table-scroll-viewport" *ngIf="!isLoading">
+        <div class="houses-flex-grid">
+          
+          <article class="house-card" *ngFor="let house of filteredhouse; let index = index">
+            <h6>House Code: {{house?.houseCode}}</h6>
+           
+            <div class="card-thumbnail">
+              <img 
+                [src]="baseUrl+house?.image" 
+                alt="House Architectural Preview"
+                (error)="house.image = 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80'">
+            </div>
+            
+  
+            <div class="card-content">
+              <div class="price-tag">${{ house?.RentPrice }}<span>/month</span></div>
+              <h3 class="code-title">{{ house?.houseCode }}</h3>
+              
+              <div class="location-info">
+                <span>📍</span> {{ house?.city }}, {{ house?.state }}
+                <br>
+                <br>
+                <span class="status-badge" [ngClass]="house.booked ? 'booked' : 'vacant'">
+                  house.booked: {{ house?.booked ? 'Booked' : 'Vacant' }}
+                </span>
+              </div>
+              
+              <div class="rooms-counter">
+                Total Inside Rooms: <strong>{{ house.totalRooms }}</strong>
+              </div>
+            </div>
+  
+            <footer class="card-actions-footer">
+              
+              <button 
+                type="button" 
+                class="btn-action edit" 
+                (click)="onEditHouse(house._id)">
+                ✏️ Edit House
+              </button>
+              
+              <button 
+                type="button" 
+                class="btn-action delete" 
+                (click)="onDeleteHouse(house,$event,index)">
+                🗑️ Delete
+              </button>
+  
+            </footer>
+  
+          </article>
+  
+          <div *ngIf="items.length === 0" class="empty-state">
+            No active house elements detected inside the database for this owner.
+          </div>
+  
+        </div>
+      </div>
+  
+      <nav class="pagination-container" aria-label="Houses pagination grid" *ngIf="!isLoading && allHouses.length > 0">
+        
+        <button 
+          type="button" 
+          class="btn-page" 
+          [disabled]="currentPage === 1" 
+          (click)="goToPage(currentPage - 1)">
+          &larr; Previous
+        </button>
+  
+        <span class="pagination-status">
+          Page <strong>{{ currentPage }}</strong> of {{ totalPages }}
+        </span>
+  
+        <button 
+          type="button" 
+          class="btn-page" 
+          [disabled]="currentPage === totalPages" 
+          (click)="goToPage(currentPage + 1)">
+          Next &rarr;
+        </button>
+  
+      </nav>
+  
+    </main>
+  </div>

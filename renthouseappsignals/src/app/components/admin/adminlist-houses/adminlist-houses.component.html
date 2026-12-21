@@ -1,0 +1,84 @@
+   <!-- renthouseappsignals/src/app/components/admin/adminlist-houses/adminlist-houses.component.html -->  
+<div class="admin-dashboard-wrapper">
+  <div class="overlay"></div>
+  
+  <div class="main-container">
+
+    <header class="dashboard-header">
+      <div>
+         <h2>List Houses - Administrator</h2>
+      </div>
+    </header>
+
+    <section class="search-panel">
+      <div class="search-grid">
+        <div class="form-group">
+          <label>Search by House Code</label>
+          <input type="text" [ngModel]="searchHouseCode()" (ngModelChange)="searchHouseCode.set($event); currentPage.set(1)" placeholder="Ex: H101">
+        </div>
+        <div class="form-group">
+          <label>Search by City</label>
+          <input type="text" [ngModel]="searchCity()" (ngModelChange)="searchCity.set($event); currentPage.set(1)" placeholder="Ex: Los Angeles">
+        </div>
+      </div>
+    </section>
+
+    <section class="table-scroll-container">
+      <table class="modern-flex-table" style="width: 100%; margin-left: 2em;">
+        <thead>
+          <tr>
+            <th style="padding-right:6em; text-align: center; width: 10em;">Image</th>
+            <th>House Code</th>
+            <th>Status</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Total Rooms</th>
+            <th>Rent Price</th>
+            <th class="actions-header">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let house of paginatedHouses()">
+            <td data-label="Image">
+              <div class="card-img-wrapper">
+                <img [src]="baseUrl+house?.image || 'assets/fallback-house.jpg'" alt="House preview"
+                width="100" height="100">
+              </div>
+            </td>
+            <td data-label="House Code" class="font-weight-bold">{{ house?.houseCode }}</td>
+            <td data-label="Status">
+              <span class="badge" [ngClass]="house?.booked ? 'booked' : 'available'">
+                {{ house?.booked ? 'Booked' : 'Available' }}
+              </span>
+            </td>
+            <td data-label="State">{{ house?.state }}</td>
+            <td data-label="City">{{ house?.city }}</td>
+            <td data-label="Total Rooms">{{ house?.totalRooms }}</td>
+            <td data-label="Rent Price" class="price-cell">${{ house?.RentPrice }} / mo</td>
+            <td data-label="Actions" class="actions-cell">
+              <button class="btn-delete" (click)="deleteHouse(house?._id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedHouses().length === 0">
+            <td colspan="8" class="no-records">
+              No house documents found matching your search criteria.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="pagination-container">
+      <button class="btn-page" [disabled]="currentPage() === 1" (click)="changePage(currentPage() - 1)">
+        Previous
+      </button>
+      <span class="page-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <button class="btn-page" [disabled]="currentPage() === totalPages()" (click)="changePage(currentPage() + 1)">
+        Next
+      </button>
+    </footer>
+  </div>
+</div>

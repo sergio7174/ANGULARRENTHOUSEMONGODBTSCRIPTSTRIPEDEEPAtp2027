@@ -1,0 +1,295 @@
+:host {
+  /* Design Tokens System Constants Color Matrix Layout Assignments */
+  --primary-deep-slate: #0f172a;   /* Slate 900 */
+  --brand-interactive: #4f46e5;   /* Indigo 600 */
+  --brand-hover-state: #4338ca;   /* Indigo 700 */
+  --text-primary-muted: #334155;  /* Slate 700 */
+  --border-delicate: #cbd5e1;     /* Slate 300 */
+  --system-error-tint: #ef4444;   /* Red 500 */
+}
+
+/* Base Interface Content Box Context Wrapper Blueprint */
+.form-viewport-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background: #f8fafc; /* Fallback neutral color scheme grid matrix foundation */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2.5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Structural Master Chassis Frame Container Box Geometry Matrix */
+.outer-glass-container {
+  width: 100%;
+  max-width: 1200px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  box-sizing: border-box;
+}
+
+/* Centered Title Element Context Header Rule Assignment Block */
+.component-main-header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.component-main-header h1 {
+  color: var(--primary-deep-slate);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.component-main-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 20%;
+  width: 60%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--brand-interactive), transparent);
+  border-radius: 2px;
+}
+
+/* Flexbox Split Pane Workspace Execution Module Engine Area */
+.split-pane-workspace {
+  display: flex;
+  gap: 3rem;
+  width: 100%;
+  align-items: stretch; /* Enforces equal length height across both adjacent component columns */
+}
+
+/* Set dynamic flex balance distribution properties */
+.pane-element {
+  box-sizing: border-box;
+}
+
+.form-workspace-pane {
+  flex: 1.2; /* Allocates optimal sizing grid footprint area properties to data inputs fields */
+  display: flex;
+  flex-direction: column;
+}
+
+.graphic-presentation-sidebar {
+  flex: 1; /* Allocates clean symmetry aspect geometry to illustration block element */
+  background: linear-gradient(rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.75)),
+              url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=80') no-repeat center center;
+  background-size: cover;
+  border-radius: 14px;
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: flex-end;
+  padding: 2.5rem;
+  color: #ffffff;
+}
+
+.sidebar-text-overlay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebar-text-overlay h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.sidebar-text-overlay p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  color: #e2e8f0;
+}
+
+/* Form Structural Inputs Components Engine Grid Blueprint Styles */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.form-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.form-input-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-input-group input {
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: var(--primary-deep-slate);
+  background: #ffffff;
+  border: 1px solid var(--border-delicate);
+  border-radius: 8px;
+  outline: none;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.15s ease-in-out;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input-group input:focus {
+  border-color: var(--brand-interactive);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* Custom Drag-Drop Upload Component Framework Elements */
+.custom-file-uploader {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.custom-file-uploader input[type="file"] {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.uploader-trigger-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #f1f5f9;
+  border: 1px dashed var(--border-delicate);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: var(--text-primary-muted);
+  font-weight: 500;
+  transition: background 0.15s ease;
+  cursor: pointer;
+  text-align: left;
+}
+
+.custom-file-uploader:hover .uploader-trigger-label {
+  background: #e2e8f0;
+}
+
+.upload-icon {
+  font-size: 1.1rem;
+}
+
+/* Micro Image Preview Frame Layout Window Structure */
+.micro-preview-viewport {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.25rem;
+  background: #f8fafc;
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.micro-preview-viewport img {
+  width: 50px;
+  height: 50px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid var(--border-delicate);
+}
+
+.preview-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+/* Dynamic Boundary Error Validation Rules Representation Classes */
+.input-error-state {
+  border-color: var(--system-error-tint) !important;
+  background-color: #fef2f2 !important;
+}
+
+.uploader-error-state .uploader-trigger-label {
+  border-color: var(--system-error-tint) !important;
+  background-color: #fef2f2 !important;
+}
+
+.error-feedback-msg {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--system-error-tint);
+  margin-top: 0.15rem;
+}
+
+/* Form Action Execute Control Button Operations Style Configurations Row Row Row */
+.form-submit-row {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.btn-dashboard-submit {
+  width: 100%;
+  background: var(--brand-interactive);
+  color: #ffffff;
+  border: none;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2);
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-dashboard-submit:hover:not(:disabled) {
+  background: var(--brand-hover-state);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 10px -1px rgba(79, 70, 229, 0.3);
+}
+
+.btn-dashboard-submit:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* System Global Responsive Screen Interception Breakpoint Fluid Alignment Matrix Rules */
+@media (max-width: 1024px) {
+  .outer-glass-container { padding: 2rem; gap: 2rem; }
+  .component-main-header h1 { font-size: 2.1rem; }
+  .split-pane-workspace { gap: 2rem; }
+}
+
+@media (max-width: 768px) {
+  .form-viewport-wrapper { padding: 1rem 0.5rem; }
+  .outer-glass-container { padding: 1.5rem 1rem; border-radius: 14px; gap: 1.5rem; }
+  .component-main-header h1 { font-size: 1.75rem; }
+  .split-pane-workspace { flex-direction: column; } /* Forces absolute vertical stacked viewport grid flow */
+  .graphic-presentation-sidebar { display: none; }  /* Removes landscape side image on mobile views to keep focus on form submission fields */
+}

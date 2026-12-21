@@ -1,0 +1,197 @@
+<div class="container main" style="padding: 4em;">
+    <div class="window rounded-3" >
+     <div class="row windowsSSheight">
+       <!-- Columna para la imagen ------------------------------------------------------------>
+        
+       <div class="col-md-5 "  style="margin: 1em;">
+
+            <img class="img-fluid rounded-3" src="/images/mainownerpage/ownerimage01.png" alt="Rent House Register"  >
+        </div>
+       <!-- Column form register ------------------------------------------------------------ -->
+          <div class="col-md-6">
+            <div class="logo header-register">
+              
+
+                <div class="col-md-12" style="margin-top: 2em;">
+                        <span class="nav_logo-name" style="color: #fafbfc; ">
+                            House Rental System
+                        </span> 
+                </div>
+                <div>
+                    <img src="/images/logo/rental-logo03.png" width="50em" alt="system-logo">&nbsp;&nbsp;
+                        <span class="nav_logo-name"  style="color: #fafbfc;">SerRental</span>
+                        <span class="nav_logo-name"  style="color: #fafbfc; font-size: 1rem; position: relative; top: -5px; left: 5px;">App</span>
+                </div>        
+                <div>
+                    <h2 class="" style="color: #fafbfc; margin-bottom: 1em;">Register</h2>
+                </div>
+                    
+               
+              </div>
+           
+<!---- form register block begin --------------------------------------------------------------> 
+
+    <div class="col-lg-16 input-group-block">
+
+            <form [formGroup]="registerForm" (ngSubmit)="onRegister()" autocomplete="off">
+  
+  <!-- fullname input --------------------------------------->               
+             <div class="mb-3 row-input-line">
+                <label for="fullName" class="form-label">
+                 <ng-icon name="bootstrapPersonCircle"  size="32px"/> &nbsp; 
+                    Username:
+                </label>
+                 <input type="text" name="fullName" class="form-control" id="fullName"
+                    formControlName="fullName" autocomplete="off" placeholder="Please, Enter your Username">    
+                </div>
+                @if(registerForm.get('fullName')?.hasError('required')&&registerForm.get('fullName')?.touched){
+                     <div class="form-error show-error-input">
+                      <span class="text-danger">Username is required*</span>
+                     </div>
+                        }
+     <!-- is Email input   ------------------------------->             
+       <div class="mb-3 row-input-line" >
+          <label for="email" class="form-label">
+           <ng-icon name="bootstrapMailbox2Flag" size="32px"/> &nbsp; 
+              Email:</label>
+               <input type="email" 
+               name="email" 
+               class="form-control input" id="email"                            
+               formControlName="email" 
+               autocomplete="off" 
+               placeholder="Please, Enter your Email">       
+      </div>
+      @if(registerForm.get('email')?.hasError('required')&&registerForm.get('email')?.touched){
+                   <div class="form-error show-error-input">
+                      <span class="text-danger ">Email is required*</span>
+                  </div>
+          }
+  <!-- ide input   ------------------------------->             
+       <div class="mb-3 row-input-line" >
+          <label for="ide" class="form-label">
+           <ng-icon name="bootstrapPersonCircle"  size="32px"/> &nbsp; 
+              Id:</label>
+               <input type="test" 
+               name="ide" 
+               class="form-control input" id="ide"                            
+               formControlName="ide" 
+               autocomplete="off" 
+               placeholder="Please, Enter your Id">
+      </div>
+      @if(registerForm.get('ide')?.hasError('required')&&registerForm.get('ide')?.touched){
+                   <div class="form-error show-error-input">
+                      <span class="text-danger">Your Id is required*</span>
+                  </div>
+          }
+<!-- phoneNumber input   ------------------------------->             
+       <div class="mb-3 row-input-line" >
+          <label for="phoneNumber" class="form-label">
+           <ng-icon name="bootstrapMailbox2Flag" size="32px"/> &nbsp; 
+              Phone #:</label>
+               <input type="text" 
+               name="phoneNumber" 
+               class="form-control input" id="phoneNumber"                            
+               formControlName="phoneNumber" 
+               autocomplete="off" 
+               placeholder="Please, Enter your Phone #">
+      </div>
+      @if(registerForm.get('phoneNumber')?.hasError('required')&&registerForm.get('phoneNumber')?.touched){
+                   <div class="form-error show-error-input">
+                      <span class="text-danger">Your Phone # is required*</span>
+                  </div>
+          }
+  <!-- is Password input --------------------------------------------->
+  <div class="mb-3 row-input-line">
+       <label for="password" id="password" class="form-label">
+          <ng-icon name="bootstrapKeyFill" size="32px"/> &nbsp;
+          Password:
+       </label>
+        <p-password
+                   formControlName="password"
+                   [feedback]="false"
+                   [toggleMask]="true"
+                   inputId="password"
+                   inputStyleClass="w-full"    
+                   />
+      </div>
+       @if(password.invalid && (password.dirty || password.touched)) {
+           <div class="form-error show-error-input">
+              <span class="text-danger">Password is required*</span>
+           </div>
+              }
+  <!-- is confirmPassword input --------------------------------------->
+      <div class="mb-3 row-input-line">
+       <label for="confirmPassword" id="confirmPassword" class="form-label">
+          <ng-icon name="bootstrapKeyFill" size="32px"/> &nbsp;
+          Confirm Password:
+       </label>
+      
+          <p-password
+              formControlName="confirmPassword"
+              [feedback]="false"
+              [toggleMask]="true"
+              inputId="confirmPassword"
+              inputStyleClass="w-full"
+              
+              />
+      </div>
+      @if(confirmPassword.invalid && (confirmPassword.dirty ||
+              confirmPassword.touched)) {
+          <div class="form-error show-error-input">
+              <span class="text-danger">Confirm Password required*</span>
+           </div>
+        
+        } 
+          @if(registerForm.hasError('passwordMismatch') && password.valid &&
+              confirmPassword.valid) 
+              {
+           <div class="form-error show-error-input">
+              <span class="text-danger">Password mismatch*</span>
+           </div>
+              }
+  
+  
+  <!------ User Image Section ------------------------->
+        
+  <div class="mb-3 row-input-line" style="margin-bottom: 2em !important; margin-top: 3em;">
+
+    <label for="image" class="control-label" style="color: aliceblue; font-weight: bold;">Add User Picture:
+
+    </label>
+
+       <input id="image" type="file"  class="form-control " name="myfile" accept="image/*"  formControlName="image" (change)="changeImg($event)" multiple required="required" />
+       
+       
+    <div class="file-custom"  >
+        <!-- ensures that the image is only displayed when a file has been selected and the preview is ready.-->
+        @if (imagePreviewUrl) {
+        <img [src]="imagePreviewUrl" alt="Preview" class="imagePreviewSelected">}
+    </div>
+
+</div>                        
+<!------ End Of User Image Section ------------------>               
+    <div class="d-flex flex-row justify-content-lg-around">
+      <div class="text-center" style="margin-top: 1em;">
+          <button type="submit" class="btn btn-primary w-100 mt-3 btnRegister" id="btnRegister" [disabled]="registerForm.invalid">Register
+          </button>
+      </div>
+      <div class="text-center" style="margin-top: 1em;">
+          <button  class="btn w-100 mt-3 btnGoBack" id="btnBack" (click)="goBack()">
+            Back
+          </button>
+      </div>
+    </div>
+      
+       <br/>
+       <br/>
+       <br/>
+          </form>
+          
+        </div>
+      </div>
+      </div>
+      </div>
+    </div> 
+
+
+

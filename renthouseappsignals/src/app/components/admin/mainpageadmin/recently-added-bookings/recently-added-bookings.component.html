@@ -1,0 +1,38 @@
+    <div class="split-column houses-column">
+      <div class="column-header-sticky">
+        <h2 class="column-title"><i class="bi bi-building-add me-2"></i>Recently Added Bookings</h2>
+      </div>
+      
+      <div class="scroll-container-vertical houses-scroll-box">
+        <div class="houses-flex-grid">
+          <div *ngFor="let house of bookedHouses()" class="house-premium-card animate-fade-in">
+            <div class="house-img-container">
+              <img [src]="baseUrl+house.image || 'assets/images/house-placeholder.jpg'" alt="House Code {{house.houseCode}}" class="house-img">
+              <span class="badge-booking-status" [ngClass]="house.bookedAt ? 'status-booked' : 'status-available'">
+                {{ house.bookedAt ? 'Booked' : 'Available' }}
+              </span>
+            </div>
+            <div class="house-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="house-code font-monospace">{{ house.houseCode }}</span>
+                <span class="house-price">${{ house.RentPrice }}/mo</span>
+              </div>
+              <p class="house-location mb-0 text-muted">
+                <i class="bi bi-geo-alt-fill text-danger me-1"></i>{{ house.city }}, {{ house.state }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-pagination mt-3">
+        <button class="btn-pag" [disabled]="housePage === 1" (click)="changeHousePage(housePage - 1)">
+          <i class="bi bi-chevron-left"></i> Previous
+        </button>
+        <span class="pag-text">Page {{ housePage }} of {{ totalHousePages }}</span>
+        <button class="btn-pag" [disabled]="housePage === totalHousePages" (click)="changeHousePage(housePage + 1)">
+          Next <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+

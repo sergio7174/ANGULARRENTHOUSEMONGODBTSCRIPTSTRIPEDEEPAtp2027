@@ -1,0 +1,86 @@
+/* Global System Container Context Wrap */
+.admin-dashboard-wrapper {
+  min-height: 100vh;
+  padding: 35px;
+  box-sizing: border-box;
+  background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.85)),
+              url('/images/mainadminpage/dashboard02.jpg') fixed center/cover;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+}
+
+/* Header Configurations */
+.dashboard-header {
+  margin-bottom: 30px;
+}
+.main-title {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+.subtitle {
+  color: #94a3b8;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+/* Section 2: Flexbox Split-Pane Workspace */
+.dashboard-split-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+.split-column {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.25);
+  box-sizing: border-box;
+}
+.houses-column {
+  flex: 3;
+}
+.maintenance-column {
+  flex: 2;
+}
+
+
+/* Scroll Container Controls */
+.scroll-container-vertical {
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.houses-scroll-box {
+  max-height: 580px; 
+}
+.maintenance-scroll-box {
+  max-height: 640px;
+}
+
+/* Custom Scrollbar Formatting Overrides */
+.scroll-container-vertical::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-container-vertical::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+}
+.scroll-container-vertical::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+}
+.scroll-container-vertical::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+
+
+

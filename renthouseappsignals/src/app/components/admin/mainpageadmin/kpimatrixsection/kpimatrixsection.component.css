@@ -1,0 +1,183 @@
+/* Section 1: KPI Matrices Grid Rules */
+.kpi-matrix-section {
+    margin-bottom: 35px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .glass-kpi-card {
+    background: rgba(30, 41, 59, 0.65);
+    background: rgba(66, 66, 66, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .glass-kpi-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+  .kpi-icon-wrapper {
+    font-size: 1.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .kpi-data {
+    display: flex;
+    flex-direction: column;
+  }
+  .kpi-value {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin: 0;
+    color: #ffffff;
+  }
+  .kpi-label {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    font-weight: 500;
+  }
+  
+  /* Section 2: Flexbox Split-Pane Workspace */
+  .dashboard-split-layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+  .split-column {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.25);
+    box-sizing: border-box;
+  }
+  .houses-column {
+    flex: 3;
+  }
+  .maintenance-column {
+    flex: 2;
+  }
+  
+  .column-header-sticky {
+    margin-bottom: 20px;
+  }
+  .column-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin: 0;
+  }
+  
+  /* Scroll Container Controls */
+  .scroll-container-vertical {
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+  .houses-scroll-box {
+    max-height: 580px; 
+  }
+  .maintenance-scroll-box {
+    max-height: 640px;
+  }
+  
+  /* Custom Scrollbar Formatting Overrides */
+  .scroll-container-vertical::-webkit-scrollbar {
+    width: 6px;
+  }
+  .scroll-container-vertical::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+  }
+  .scroll-container-vertical::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+  }
+  .scroll-container-vertical::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+  
+
+  .btn-pag {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+  }
+  .btn-pag:hover:not(:disabled) {
+    background: #d946ef;
+    border-color: #d946ef;
+  }
+  .btn-pag:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  .pag-text {
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+  
+  /* Fade In Base Transitions */
+  .animate-fade-in {
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* CSS3 Media Queries for Adaptive Responsiveness */
+  @media (max-width: 1400px) {
+    .kpi-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (max-width: 1100px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .dashboard-split-layout {
+      flex-direction: column;
+    }
+    .split-column {
+      width: 100% !important;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .main-title {
+      font-size: 2rem;
+    }
+    .house-premium-card {
+      flex: 0 0 calc(50% - 8px); /* Layout drops to two items per row on tablets */
+    }
+  }
+  
+  @media (max-width: 520px) {
+    .kpi-grid {
+      grid-template-columns: 1fr;
+    }
+    .house-premium-card {
+      flex: 0 0 100%; /* Layout shifts to full row items on thin configurations */
+    }
+  }

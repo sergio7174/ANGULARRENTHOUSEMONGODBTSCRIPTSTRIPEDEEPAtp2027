@@ -1,0 +1,88 @@
+     /*--------------------------------------------------------------
+      # Global Header
+      --------------------------------------------------------------*/
+      .header {
+        color: var(--default-color);
+        transition: all 0.5s;
+        z-index: 997;
+        background-color: var(--background-color);
+        /*background-color: #707070;*/
+      }
+      
+      .header .topbar {
+        background-color: var(--accent-color);
+        height: 40px;
+        padding: 0;
+        font-size: 14px;
+        transition: all 0.5s;
+        height: 5em !important;
+    
+        @media (max-width: 575px) { height: 30%;
+                                    min-height: 5em;
+                                    margin-bottom: 2em; }
+      }
+        
+      
+      .header .topbar .social-links a {
+        color: color-mix(in srgb, var(--contrast-color), transparent 40%);
+        line-height: 0;
+        transition: 0.3s;
+        margin-left: 20px;
+        
+      }
+      
+      .header .topbar .social-links a:hover {
+        color: var(--contrast-color);
+      }
+      
+      .header .branding {
+        min-height: 60px;
+        padding: 10px 0;
+      }
+      
+  
+      .header .cta-btn,
+      .header .cta-btn:focus {
+        color: var(--contrast-color);
+        background: var(--accent-color);
+        font-size: 14px;
+        padding: 8px 25px;
+        margin: 0 0 0 30px;
+        border-radius: 50px;
+        transition: 0.3s;
+      }
+      
+      .header .cta-btn:hover,
+      .header .cta-btn:focus:hover {
+        color: var(--contrast-color);
+        background: color-mix(in srgb, var(--accent-color), transparent 15%);
+      }
+      
+      @media (max-width: 1200px) {
+        .header .logo {
+          order: 1;
+        }
+      
+        .header .cta-btn {
+          order: 2;
+          margin: 0 15px 0 0;
+          padding: 6px 15px;
+        }
+      
+        
+      }
+      
+
+.imagelogo { 
+                 
+    width: 6em; 
+    height:6em;
+    margin-top: -0.2em;
+    margin-left: -15vh;
+
+    @media (max-width: 575px) { 
+   margin-left: -6vh;
+
+}
+
+}

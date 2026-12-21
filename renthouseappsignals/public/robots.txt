@@ -1,0 +1,12 @@
+# public/robots.txt
+User-agent: *
+Allow: /
+Allow: /houses
+Disallow: /tenantdashboard
+Disallow: /ownerdashboard
+Disallow: /admindashboard
+Disallow: /booking/
+Disallow: /login
+Disallow: /register
+
+Sitemap: https://renthouse.example.com/sitemap.xml

@@ -1,0 +1,11 @@
+<section>
+      <h1>Payment Submitted</h1>
+      <p>
+        Stripe confirmed your checkout flow. Your booking status updates to
+        <strong>paid</strong> as soon as the webhook finishes processing.
+      </p>
+      @if (sessionId()) {
+        <p>Session ID: <code>{{ sessionId() }}</code></p>
+      }
+      <a routerLink="/tenantdashboard">Back to Tenant Dashboard</a>
+    </section>

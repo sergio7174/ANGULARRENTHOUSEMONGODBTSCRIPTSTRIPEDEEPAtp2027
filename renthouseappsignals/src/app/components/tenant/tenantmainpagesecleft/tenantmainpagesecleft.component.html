@@ -1,0 +1,56 @@
+<!-- renthouseappsignals/src/app/components/tenant/tenantmainpage/tenantmainpagesecleft/tenantmainpagesecleft.component.html --> 
+<section class="flex-column-container catalog-card-panel">
+      <div class="search-toolbar">
+        <input [(ngModel)]="searchQuery" placeholder="City..." class="search-input" id="cityInput">
+        <input type="number" [(ngModel)]="maxPrice" placeholder="Max Price" class="search-input">
+        <input type="number" [(ngModel)]="minRooms" placeholder="Min Rooms" class="search-input">
+      </div>
+        <div class="container-title-bar">
+          <h2 style="text-align: center;">{{ catalogTitle }}</h2>
+        </div>
+
+        <div class="scrollable-cards-viewport">
+          <div class="empty-state-fallback" *ngIf="this.isEmptyState ===false" >
+            <p>No active Available Houses under your account parameters yet.</p>
+          </div>
+          <div class="cards-responsive-grid">
+            <article class="property-item-card" *ngFor="let house of paginatedAvailableHouses">
+              <div class="card-image-wrapper">
+                <img 
+                  [src]="house.image ? baseUrl + house.image : defaultHouseImage" 
+                  alt="House Element Listing Snapshot Preview"
+                  (error)="house.image = null">
+                <span class="badge-status status-vacant">Available</span>
+              </div>
+              
+              <div class="card-body-content">
+                <div class="card-row-header">
+                  <h3 class="house-identity-code">{{ house.houseCode }}</h3>
+                  <span class="rent-price-tag">{{ house.RentPrice | currency:'USD' }}/mo</span>
+                </div>
+                <p class="location-geography"><i class="geo-pin"></i> {{ house.city }}, {{ house.state }}</p>
+                <div class="structural-amenities">
+                  <span>🏠 Total Rooms: <strong>{{ house.totalRooms }}</strong></span>
+                </div>
+
+                <div class="developer-spec-links">
+                  <a class="lnk-spec lnk-edit" (click)="rentHouse(house._id, house.ownerId, house.houseCode, house.state, house.city, house.street, house.image, house.RentPrice, house.ownerfullname, house.owneremail)">Rent House</a>
+                  
+                </div>
+
+                <div class="card-action-footer">
+                  <!--<button type="button" class="btn-action btn-rent" (click)="rentHouse(house._id)">
+                    Rent a House
+                  </button>-->
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <footer class="pagination-footer-wrapper" *ngIf="totalPages > 1">
+          <button class="btn-nav-page" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">Previous</button>
+          <span class="page-indicator-counter">Page {{ currentPage }} of {{ totalPages }}</span>
+          <button class="btn-nav-page" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">Next</button>
+        </footer>
+      </section>

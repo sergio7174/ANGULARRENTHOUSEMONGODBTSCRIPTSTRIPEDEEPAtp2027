@@ -1,0 +1,21 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = __importDefault(require("express"));
+const router = express_1.default.Router();
+const userRoutes_1 = __importDefault(require("./userRoutes"));
+const houseRoutes_1 = __importDefault(require("./houseRoutes"));
+const bookingRoutes_1 = __importDefault(require("./bookingRoutes"));
+const authRoutes_1 = __importDefault(require("./authRoutes"));
+const metricsRoutes_1 = __importDefault(require("./metricsRoutes"));
+const agentRoutes_1 = __importDefault(require("./agentRoutes"));
+router.use("/", userRoutes_1.default);
+router.use("/api/auth", authRoutes_1.default);
+router.use("/api/house", houseRoutes_1.default);
+router.use("/api/booking", bookingRoutes_1.default);
+router.use("/api/user", userRoutes_1.default);
+router.use("/api/metrics", metricsRoutes_1.default);
+router.use("/api/agent", agentRoutes_1.default);
+exports.default = router;

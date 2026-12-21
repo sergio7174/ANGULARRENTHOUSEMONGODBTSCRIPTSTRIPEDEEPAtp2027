@@ -1,0 +1,8 @@
+<section>
+      <h1>Checkout Canceled</h1>
+      <p>No charge was completed. Your booking remains pending payment.</p>
+      @if (bookingId()) {
+        <p>Booking ID: <code>{{ bookingId() }}</code></p>
+      }
+      <a routerLink="/tenantdashboard">Return to Tenant Dashboard</a>
+    </section>

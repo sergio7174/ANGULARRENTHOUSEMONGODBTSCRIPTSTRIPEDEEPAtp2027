@@ -1,0 +1,25 @@
+<div class="column-header-sticky">
+        <h2 class="column-title"><i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>Maintenance Requests Pipeline</h2>
+      </div>
+
+      <div class="scroll-container-vertical maintenance-scroll-box">
+        <div class="maintenance-flex-list">
+          <div *ngFor="let req of requests();" class="maintenance-row-item animate-fade-in">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <div>
+                <span class="maint-house-code font-monospace fw-bold">{{ req.houseCode }}</span>
+                <p class="maint-desc mt-1 mb-0">{{ req.maintenaceRequest }}</p>
+              </div>
+              <span class="badge-status-pill" [ngClass]="getStatusClass(req.maintenaceRequestStatus)">
+                {{req.maintenaceRequestStatus}}
+              </span>
+            </div>
+            <div class="maint-footer d-flex justify-content-between align-items-center mt-2 border-top pt-2">
+              <span class="maint-loc text-muted small">
+                <i class="bi bi-geo-alt me-1"></i>{{ req.city }}, {{ req.state }}
+              </span>
+              <button class="btn-action-small" (click)="manageRequest(req)"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>

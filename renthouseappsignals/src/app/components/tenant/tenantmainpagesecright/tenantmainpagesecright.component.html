@@ -1,0 +1,132 @@
+<!-- Start of Rented Card Panel ----------------------------------------->
+   <!-- renthouseappsignals/src/app/components/tenant/tenantmainpage/tenantmainpagesecright/tenantmainpagesecright.component.html -->    
+      <section class="flex-column-container rented-card-panel">
+        <div class="search-toolbar">
+         <input [(ngModel)]="searchQuery" placeholder="City..." class="search-input">
+         <input type="number" [(ngModel)]="maxPrice" placeholder="Max Price" class="search-input">
+  </div>
+        <div class="container-title-bar">
+          <h2 style="text-align: center;">{{ rentedTitle }}</h2>
+        </div>
+        
+        <div class="scrollable-cards-viewport">
+         
+          <div class="empty-state-fallback" *ngIf="this.isEmptyState ===false" >
+            
+            <p>No active rental contracts signed under your account parameters yet.</p>
+          </div>
+
+          <div class="cards-responsive-grid singles-column" *ngIf="rentedHouses.length > 0">
+            <article class="property-item-card lease-active" *ngFor="let asset of paginatedAvailableHouses">
+              <div class="card-image-wrapper">
+                <img 
+                  [src]="asset.image ? baseUrl + asset.image : defaultHouseImage" 
+                  alt="Leased House Element Snapshot">
+                <span class="badge-status status-booked" *ngIf="asset.approvalStatus==='Approved'">Rented</span>
+                <span class="badge-status status-booked" *ngIf="asset.approvalStatus==='notApplied'">Not Applied</span>
+              </div>
+
+              <div class="card-body-content">
+                <!--------------------------------- stripe button section ---------------------->
+
+                  <button
+                        type="button"
+                        [disabled]="
+                                     asset.paymentStatus === 'paid' ||
+                                     !asset.ownerChecked ||
+                                     asset.approvalStatus !== 'approved' ||
+                                     checkout.loadingBookingId() === asset._id "
+                                     (click)="onPayBooking(asset._id)">
+                @if (asset.paymentStatus === 'paid') {
+                                                            Paid
+                } @else if (checkout.loadingBookingId() === asset._id) {
+                  Redirecting...
+                } @else {
+                 Pay with Stripe }
+                 </button>
+
+                <!--------------------------------- End of stripe booking section -------------->
+                <div class="card-row-header">
+                  <h3 class="house-identity-code">{{ asset.houseCode }}</h3>
+                  &nbsp;&nbsp;
+                  <span class="rent-price-tag payment-highlight">{{ asset.RentPrice | currency:'USD' }}
+                  </span>
+                </div>
+                <p class="location-geography">{{ asset.city }}, {{ asset.state }}</p>
+                
+                <div class="structural-amenities">
+                  <span>OwnerChecked: {{ asset.ownerChecked }}</span>
+                </div>
+                <!-- show the maintenance request if it exists -->
+                <div *ngIf="asset.approvalStatus==='Approved' && asset.maintenaceRequest">
+                  <div>
+                  <span class="structural-amenities" >
+                     Maintenance Request: {{ asset.maintenaceRequest }}
+                  </span> 
+                  </div>
+                  <br/>
+                   <div>
+                     <span class="structural-amenities" >
+                       Maintenance Request Status: {{ asset.maintenaceRequestStatus }}
+                     </span>
+                  </div>
+                 </div> 
+                
+                <div class="card-action-footer padded-top" *ngIf="asset.approvalStatus==='Approved' && !asset.maintenaceRequest;">
+
+                  <button type="button" class="btn-action btn-maintenance" (click)="openMaintenanceRequest(asset._id)">
+                    ⚙ Create Maintenance Request
+                  </button>
+                  <div *ngIf="showMaintenanceRequestinput" >
+                    <form [formGroup]="maintenanceReqForm" (ngSubmit)="onSubmit(asset._id)">
+                      <br/>
+                      <textarea formControlName="maintenaceRequest" placeholder="Enter your maintenance request"
+                      style="margin-bottom: 20px;"></textarea>
+                      <br/>
+                      <div style="display: flex; justify-content: space-between;">
+                        <button type="button" class="btn-action btn-maintenaceRequest" (click)="closeMaintenanceRequest()">Cancel</button>
+                        <button type="submit" class="btn-action btn-maintenaceRequest" [disabled]="maintenanceReqForm.invalid">Submit</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+                <!---- Section For been showing LeftDays Parameter --------------->
+                <div style="margin-top: 1em;" *ngIf="asset.leftdays;">
+                  <span class="structural-amenities" >
+                     Left Days: {{ asset.leftdays }}
+                  </span>
+                </div>
+               <!---- Section For been showing LeftDays Parameter block end ----->
+               <!---- Section For been showing initialAmountToPay Parameter ----->
+                <div style="margin-top: 1em;" *ngIf="asset.initialAmountToPay">
+                  <span class="structural-amenities" >
+                     Amnount to pay: {{ asset.initialAmountToPay }} , This Month
+                  </span>
+                </div>
+                <!-- Section For been showing initialAmountToPay Parameter block end -->
+                 <!---- Section For been showing lastPaymentDate Parameter ----->
+                <div style="margin-top: 1em;" *ngIf="asset.lastPaymentDate">
+                  <span class="structural-amenities" >
+                     Last Payment Date: {{ asset.lastPaymentDate |date: 'shortDate' }}
+                  </span>
+                </div>
+               <!-- Section For been showing lastPaymentDate Parameter block end -->
+              <!---- Section For been showing lastPaymentStatus Parameter ----->
+                <div style="margin-top: 1em;" *ngIf="asset.lastPaymentStatus">
+                  <span class="structural-amenities" >
+                     Last Payment Status: {{ asset.lastPaymentStatus }}
+                  </span>
+                </div>
+               <!-- Section For been showing lastPaymentStatus Parameter block end -->
+              <!---- Section For been showing bookedAt Parameter ----->
+                <div style="margin-top: 1em;" *ngIf="asset.bookedAt">
+                  <span class="structural-amenities" >
+                     Booked At: {{ asset.bookedAt |date: 'shortDate' }}
+                  </span>
+                </div>
+               <!-- Section For been showing bookedAt Parameter block end -->
+              </div>     
+            </article>
+          </div>
+        </div>
+      </section>

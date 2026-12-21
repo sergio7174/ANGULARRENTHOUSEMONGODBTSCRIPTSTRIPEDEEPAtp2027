@@ -1,0 +1,270 @@
+:host {
+  /* System Global Color Palettes */
+  --primary-dark: #0f172a;       /* Slate 900 */
+  --primary-brand: #4f46e5;      /* Indigo 600 */
+  --accent-edit: #0ea5e9;       /* Sky 500 */
+  --accent-delete: #ef4444;     /* Red 500 */
+  --text-main: #334155;          /* Slate 700 */
+  --border-light: #e2e8f0;       /* Slate 200 */
+  --glass-panel: rgba(255, 255, 255, 0.96);
+}
+
+/* Base Viewport Container with explicit modern architecture wallpaper */
+.admin-dashboard-wrapper {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Solid matte tint to isolate text layer readability */
+.overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.65);
+  z-index: 1;
+}
+
+/* Centralized Glassmorphism Framework Dashboard Box */
+.main-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1500px;
+  background: var(--glass-panel);
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-sizing: border-box;
+}
+
+/* Header Context: Geometrically centered title section */
+.dashboard-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+
+.dashboard-header h1 {
+  color: var(--primary-dark);
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 auto;
+  padding-bottom: 0.85rem;
+  position: relative;
+}
+
+.dashboard-header h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, var(--primary-brand), transparent);
+  border-radius: 2px;
+}
+
+/* Console Search Section Container */
+.search-panel {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.search-grid {
+  display: flex;
+  gap: 2rem;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input, .form-group select {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  color: var(--primary-dark);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--primary-brand);
+}
+
+/* Viewport Layout Area: Enforces strict 10 users scrolling constraints */
+.table-scroll-container {
+  max-height: 580px;       /* Hard vertical safety lock for the 10 users row limit */
+  overflow-y: auto;        /* Active native structural vertical scrolling */
+  overflow-x: auto;        /* Active fluid side horizontal scrolling on layout compressed breakpoints */
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  background: #ffffff;
+  width: 100%;
+}
+
+/* Matrix Table Configurations */
+.modern-flex-table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+  min-width: 1200px;       /* Preserves column dimensional boundaries to activate horizontal bars */
+}
+
+/* Column Header Alignment Engine */
+.modern-flex-table th {
+  background: #f1f5f9;
+  color: var(--primary-dark);
+  padding: 1.25rem 1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  position: sticky;
+  top: 0;                  /* Keeps headers fixed during vertical scrolling operations */
+  z-index: 10;
+  border-bottom: 2px solid var(--border-light);
+  text-align: center;      /* Positions all column titles directly at the center axis */
+  vertical-align: middle;
+}
+
+/* Table Information Row Content Centering */
+.modern-flex-table td {
+  padding: 1.1rem 1rem;
+  border-bottom: 1px solid #f8fafc;
+  color: var(--text-main);
+  text-align: center;      /* Enforces center axis alignment for database variables */
+  vertical-align: middle;  /* Enforces absolute vertical mid-row alignment */
+}
+
+.modern-flex-table tbody tr:nth-child(even) { background-color: #f8fafc; }
+.modern-flex-table tbody tr:hover { background-color: #f1f5f9; }
+
+/* Structural Content Modifiers */
+.cell-avatar-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  border: 2px solid var(--border-light);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.cell-avatar-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.bold-text-cell { font-weight: 600; color: var(--primary-dark); }
+.highlight-code-cell { font-weight: 700; color: var(--primary-brand); }
+.numeric-cell { font-family: 'Courier New', monospace; font-weight: 700; }
+.total-amount-highlight { color: #16a34a; font-size: 1rem; }
+
+/* Status Badges Mapping Matrix */
+.role-badge {
+  display: inline-flex;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.role-badge.owner { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+.role-badge.tenant { background: #faf5ff; color: #7c3aed; border: 1px solid #e9d5ff; }
+
+/* System Actions Button Component Flexbox Group */
+.action-btn-group {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-action {
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-edit { background: #ffffff; color: var(--accent-edit); border: 1px solid #bae6fd; }
+.btn-edit:hover { background: var(--accent-edit); color: #ffffff; border-color: var(--accent-edit); }
+
+.btn-delete { background: #ffffff; color: var(--accent-delete); border: 1px solid #fca5a5; }
+.btn-delete:hover { background: var(--accent-delete); color: #ffffff; border-color: var(--accent-delete); }
+
+.no-records { text-align: center; padding: 4rem !important; font-style: italic; color: #64748b; }
+
+/* Centered Pagination Framework Styles */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: auto;
+}
+
+.btn-page {
+  background: var(--primary-brand);
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.btn-page:disabled { background: #e2e8f0; color: #94a3b8; cursor: not-allowed; }
+.page-info { font-size: 0.95rem; font-weight: 700; color: var(--text-main); }
+
+/* Responsive Media Queries Configuration Breakpoints */
+@media (max-width: 1024px) {
+  .admin-dashboard-wrapper { padding: 2rem 1rem; }
+  .main-container { padding: 1.75rem; gap: 1.5rem; }
+  .dashboard-header h1 { font-size: 2.1rem; }
+  .modern-flex-table { min-width: 1100px; }
+}
+
+@media (max-width: 768px) {
+  .admin-dashboard-wrapper { padding: 1rem 0.5rem; }
+  .main-container { padding: 1.25rem; }
+  .dashboard-header h1 { font-size: 1.75rem; }
+  .search-grid { flex-direction: column; gap: 1rem; }
+  .modern-flex-table { min-width: 1000px; }
+  .modern-flex-table th, .modern-flex-table td { padding: 1rem 0.5rem; font-size: 0.85rem; }
+}

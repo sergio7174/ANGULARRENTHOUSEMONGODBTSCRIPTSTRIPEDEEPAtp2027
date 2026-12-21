@@ -1,0 +1,176 @@
+/*********************footer****************/
+#footer{
+background: #303441;
+padding-top:30px;
+padding-bottom:40px; 
+ }
+#footer .navbar-brand span{
+font-size:16px; 
+color:#fff;
+ }
+#footer .navbar-brand i{
+font-size:60px;
+color:#fff; 
+ }
+#footer .navbar-brand{
+padding:0;
+margin:0;
+height:auto;
+float:none;
+ }
+.footer_1i1 h4{
+border-bottom:3px solid #274abb;
+display:inline-block;
+padding-bottom:8px; 
+ }
+.footer_1i h6 i{
+margin-right:5px; 
+ }
+.footer_1i1 h6 a{
+border-bottom:1px dotted #999;
+padding-bottom:8px 
+ }
+.footer_1i1 h6 a:hover{
+color:#fff;
+ }
+.footer_1i1 h6{
+margin-top:25px;
+ }
+.footer_1i2 h4{
+border-bottom:3px solid #274abb;
+display:inline-block;
+padding-bottom:8px; 
+ }
+ 
+.footer_1i2i{
+margin-top:25px; 
+ }
+.footer_1i2i p span{
+margin-top:10px;
+ }
+.footer_1i2i p a:hover{
+color:#fff;
+ }
+.footer_1i3 p{
+margin-top:25px; 
+ }
+.footer_1i3 h4{
+border-bottom:3px solid #274abb;
+display:inline-block;
+padding-bottom:8px; 
+ }
+.footer_1i3 .form-control{
+font-size:16px;
+height:45px;
+border-radius:0;
+box-shadow:none;
+border:none;
+background: rgba(255, 255, 255, 0.1);
+color:#fff;
+margin-top:20px;
+ }
+
+
+/* footer social icons */
+ul.social-network {
+	list-style: none;
+	display: block;
+	margin-left:0 !important;
+	padding: 0;
+}
+ul.social-network li {
+	display: inline-block;
+	margin: 0 1px;
+}
+
+
+/* footer social icons */
+.social-network a.icoRss:hover {
+	background-color: #F56505;
+}
+.social-network a.icoFacebook:hover {
+	background-color:#3B5998;
+}
+.social-network a.icoTwitter:hover {
+	background-color:#33ccff;
+}
+.social-network a.icoGoogle:hover {
+	background-color:#BD3518;
+}
+.social-network a.icoVimeo:hover {
+	background-color:#0590B8;
+}
+.social-network a.icoLinkedin:hover {
+	background-color:#007bb7;
+}
+.social-network a.icoRss:hover i, .social-network a.icoFacebook:hover i, .social-network a.icoTwitter:hover i,
+.social-network a.icoGoogle:hover i, .social-network a.icoVimeo:hover i, .social-network a.icoLinkedin:hover i {
+	color:#fff;
+}
+a.socialIcon:hover, .socialHoverClass {
+	color:#44BCDD;
+}
+
+.social-circle li a {
+	display:inline-block;
+	position:relative;
+	margin:0 auto 0 auto;
+	-moz-border-radius:50%;
+	-webkit-border-radius:50%;
+	border-radius:50%;
+	text-align:center;
+	width: 40px;
+	height: 40px;
+	font-size:16px;
+}
+.social-circle li i {
+	margin:0;
+	line-height:40px;
+	text-align: center;
+}
+
+.social-circle li a:hover i, .triggeredHover {
+	-moz-transform: rotate(360deg);
+	-webkit-transform: rotate(360deg);
+	-ms--transform: rotate(360deg);
+	transform: rotate(360deg);
+	-webkit-transition: all 0.2s;
+	-moz-transition: all 0.2s;
+	-o-transition: all 0.2s;
+	-ms-transition: all 0.2s;
+	transition: all 0.2s;
+}
+.social-circle i {
+	color: #fff;
+	-webkit-transition: all 0.8s;
+	-moz-transition: all 0.8s;
+	-o-transition: all 0.8s;
+	-ms-transition: all 0.8s;
+	transition: all 0.8s;
+}
+
+.footer_2r a {
+background: rgba(255, 255, 255, 0.1); 
+}
+.footer_2{
+ border-top:1px solid #424756;
+ margin-top:20px;
+ padding-top:20px;
+ }
+.footer_2l p{
+margin-top:10px; 
+ }
+
+ .imagelogo { 
+                 
+    width: 3em; 
+    height:3em;
+    margin-top: -0.2em;
+    margin-left: 15vh;
+
+    @media (max-width: 575px) { 
+   margin-left: 6vh;
+
+}
+}
+/*********************footer_end****************/

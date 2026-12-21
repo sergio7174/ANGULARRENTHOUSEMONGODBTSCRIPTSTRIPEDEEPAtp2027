@@ -1,0 +1,51 @@
+   <!-- renthouseappsignals/src/app/components/admin/adminprofile/adminprofile.component.html -->  
+<div class="profile-wrapper">
+  <header class="header-container">
+    <h1 class="page-title">Admin Profile View</h1>
+    <div class="user-preview">
+      <img [src]="baseUrl+oldImagePreview" alt="Current" class="profile-thumb">
+      <span>Current Photo</span>
+    </div>
+  </header>
+
+  <main class="profile-content">
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" class="profile-form">
+      <div class="form-grid">
+        <input formControlName="fullName" placeholder="Full Name">
+        <input formControlName="email" placeholder="Email">
+        <input formControlName="ide" placeholder="ID">
+        <input formControlName="phoneNumber" placeholder="Phone">
+        <!--<input formControlName="password" type="password" placeholder="New Password">-->
+        <input type="file" (change)="onFileSelected($event)">
+      </div>
+      
+      <div class="preview-box">
+        <img *ngIf="newImagePreview" [src]="newImagePreview" class="new-thumb">
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-save">Save Profile</button>
+       
+      </div>
+    </form>
+
+    <div class="house-visual"></div>
+  </main>
+    <br/>
+    <br/>
+  <section class="profile-content">
+  <form [formGroup]="passwordChangeForm" (ngSubmit)="savePasswordChange()" class="password-form">
+      <div class="form-grid">
+        <input formControlName="password" type="password" placeholder="New Password">
+      </div>
+    
+
+      <div class="actions">
+        
+        <button type="submit" class="btn-save" class="btn-pass">Change Password</button>
+      </div>
+    </form>
+     <div class="house-visual"></div>
+   </section> 
+</div>
+

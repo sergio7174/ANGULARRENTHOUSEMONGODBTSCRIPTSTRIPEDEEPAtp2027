@@ -1,0 +1,119 @@
+<div class="admin-dashboard-wrapper">
+  <div class="overlay"></div>
+  
+  <div class="main-container animate-fade-in">
+    
+    <header class="dashboard-header">
+      <h1 class="main-title">Users List - Administrator</h1>
+      <p class="subtitle">RentControl Identity Matrix Management Console</p>
+    </header>
+
+    <section class="search-panel">
+      <div class="search-grid">
+        <div class="form-group flex-two">
+          <label for="searchQuery">Global Parameter Search</label>
+          <div class="input-with-icon">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchQuery" [ngModel]="searchQuery()" 
+              (ngModelChange)="searchQuery.set($event); currentPage.set(1)" 
+              placeholder="Search by unique IDE identity token, email address or full name...">
+          </div>
+        </div>
+        <div class="form-group flex-one">
+          <label for="roleFilter">Account Security Access Level</label>
+          <select id="roleFilter" [ngModel]="filterRole()" 
+            (ngModelChange)="filterRole.set($event); currentPage.set(1)">
+            <option value="all">Display All Matrix Roles</option>
+            <option value="admin">System Administrators</option>
+            <option value="owner">Property Owners (Leasing Agents)</option>
+            <option value="tenant">Tenants (Property Occupants)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-scroll-container">
+      <table class="modern-flex-table">
+        <thead>
+          <tr>
+            <th scope="col">Profile Graphics</th>
+            <th scope="col">Unique IDE Index</th>
+            <th scope="col">Full Member Name</th>
+            <th scope="col">Email Coordinate Address</th>
+            <th scope="col">Assigned System Role</th>
+            <th scope="col">Direct Voice Coordinates</th>
+            <th scope="col">Administrative Control Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of paginatedUsers()">
+            <td data-label="Profile Graphics">
+              <div class="cell-avatar-frame">
+                <img [src]="user.image ? (baseUrl + user.image) : 'assets/fallback-user-avatar.png'" 
+                  alt="User Identity Token Picture" loading="lazy">
+              </div>
+            </td>
+            <td data-label="Unique IDE Index" class="highlight-code-cell">
+              <code>{{ user.ide || 'N/A' }}</code>
+            </td>
+            <td data-label="Full Member Name" class="bold-text-cell">{{ user.fullName }}</td>
+            <td data-label="Email Coordinate Address" class="email-text-cell">{{ user.email }}</td>
+            <td data-label="Assigned System Role">
+              <span class="role-badge" [ngClass]="(user.role || 'None').toLowerCase()">
+                {{ user.role }}
+              </span>
+            </td>
+            <td data-label="Direct Voice Coordinates" class="monospace-text-cell">
+              {{ user.phoneNumber || 'Data Not Provided' }}
+            </td>
+            <td data-label="Administrative Control Actions">
+              <div class="action-btn-group">
+                <a class="btn-action btn-edit" [routerLink]="[`/admindashboard/adminprofile/${user._id}`]">
+                  <span class="btn-icon">✏️</span> Edit
+                </a>
+                <button type="button" class="btn-action btn-delete" 
+                  (click)="deleteUserRecord(user._id, user.fullName)">
+                  <span class="btn-icon">🗑️</span> Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedUsers().length === 0 && !isLoading()">
+            <td colspan="7" class="no-records-fallback">
+              <div class="fallback-content">
+                <span class="fallback-icon">⚠️</span>
+                <p>No recorded user document metrics currently found inside MongoDB collection clusters matching criteria.</p>
+              </div>
+            </td>
+          </tr>
+
+          <tr *ngIf="isLoading()">
+            <td colspan="7" class="no-records-fallback">
+              <div class="loading-pulse-animation">
+                Synchronizing core identity tokens feed logs from cloud clusters...
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="pagination-container">
+      <div class="pagination-controls-wrapper">
+        <button class="btn-page" type="button" [disabled]="currentPage() === 1" 
+          (click)="changePage(currentPage() - 1)">
+          ‹ Previous Partition
+        </button>
+        <span class="page-info-label">
+          Display Sector <strong>{{ currentPage() }}</strong> of <strong>{{ totalPages() }}</strong>
+        </span>
+        <button class="btn-page" type="button" [disabled]="currentPage() === totalPages()" 
+          (click)="changePage(currentPage() + 1)">
+          Next Partition ›
+        </button>
+      </div>
+    </footer>
+
+  </div>
+</div>

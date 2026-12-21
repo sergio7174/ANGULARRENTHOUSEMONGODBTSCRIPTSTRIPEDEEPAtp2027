@@ -1,0 +1,160 @@
+<div class="create-house-wrapper">
+  <main class="dashboard-card">
+    
+    <section class="form-container">
+      
+      <div class="title-block-centered" style="text-align: center;">
+        <h2  style="text-align: center;">{{ mainTitle }}</h2>
+        <p class="subtitle" >Enter the required technical specifications to index the
+        <br> property inside the MongoDB catalog.</p>
+      </div>
+
+      <div class="alert alert-success" *ngIf="submitSuccess">
+        ✓ Data structure successfully prepared for the Multer multipart backend.
+      </div>
+
+      <form [formGroup]="houseeditForm" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          
+          <div class="form-group">
+            <label for="houseCode">House Code / Identifier</label>
+            <input 
+              id="houseCode" 
+              type="text" 
+              formControlName="houseCode" 
+              placeholder="e.g. LUX-CARACAS-01"
+              [ngClass]="{'invalid': houseeditForm.get('houseCode')?.touched && houseeditForm.get('houseCode')?.invalid}">
+            <div *ngIf="houseeditForm.get('houseCode')?.touched && houseeditForm.get('houseCode')?.invalid" class="error-text">
+              The identifier code is required (Minimum 3 characters).
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="RentPrice">Rent Price (USD)</label>
+            <input 
+              id="RentPrice" 
+              type="number" 
+              formControlName="RentPrice"
+              [ngClass]="{'invalid': houseeditForm.get('RentPrice')?.touched && houseeditForm.get('RentPrice')?.invalid}">
+            <div *ngIf="houseeditForm.get('RentPrice')?.touched && houseeditForm.get('RentPrice')?.invalid" class="error-text">
+              You must specify a valid base rent amount.
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="image">Property Image File (Processed by Multer Backend)</label>
+            <div class="file-upload-wrapper" [ngClass]="{'invalid': houseeditForm.get('image')?.touched && houseeditForm.get('image')?.invalid}">
+              <input 
+                id="image" 
+                type="file" 
+                accept="image/*"
+                (change)="onFileSelect($event)">
+              <span class="file-custom-placeholder">
+                {{ selectedFileName ? selectedFileName : 'Choose property image file...' }}
+              </span>
+            
+              <div style="display: flex; flex-direction:row; justify-content: center; align-items: center;">
+
+              @if (imagePreviewUrl) {
+                <div style="text-align: center;">
+                   <h6>New Image</h6>
+                   <img [src]="imagePreviewUrl" alt="Preview" style="margin: 1em; height: 10em; width: 8em;">
+                </div>}
+
+               @if (imagePreviewUrlfb) {
+                <div style="text-align: center;">
+                  <h6>Old Image</h6>
+                  <img [src]="baseUrl+imagePreviewUrlfb" alt="Preview" style="margin: 1em; height: 10em; width: 8em; border: 1px solid blue;">
+                </div>}  
+              </div>
+              
+              
+            </div>
+            <div *ngIf="houseeditForm.get('image')?.touched && houseeditForm.get('image')?.invalid" class="error-text">
+              The reference image file is strictly required for binary multipart uploading.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="state">State / Region</label>
+            <input id="state" type="text" formControlName="state" placeholder="e.g. Miranda" [ngClass]="{'invalid': houseeditForm.get('state')?.touched && houseeditForm.get('state')?.invalid}">
+          </div>
+
+          <div class="form-group">
+            <label for="city">City</label>
+            <input id="city" type="text" formControlName="city" placeholder="e.g. Caracas" [ngClass]="{'invalid': houseeditForm.get('city')?.touched && houseeditForm.get('city')?.invalid}">
+          </div>
+
+          <div class="form-group">
+            <label for="street">Street / Avenue</label>
+            <input id="street" type="text" formControlName="street" placeholder="e.g. Francisco de Miranda Ave." [ngClass]="{'invalid': houseeditForm.get('street')?.touched && houseeditForm.get('street')?.invalid}">
+          </div>
+
+          <div class="form-group">
+            <label for="pincode">Zip Code / Pincode</label>
+            <input id="pincode" type="text" formControlName="pincode" placeholder="e.g. 1060" [ngClass]="{'invalid': houseeditForm.get('pincode')?.touched && houseeditForm.get('pincode')?.invalid}">
+            <div *ngIf="houseeditForm.get('pincode')?.touched && houseeditForm.get('pincode')?.invalid" class="error-text">
+              Please enter a valid numerical format.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="landmark">Landmark</label>
+            <input id="landmark" type="text" formControlName="landmark" placeholder="e.g. In front of East Park">
+          </div>
+
+          <div class="form-group">
+            <label for="totalRooms">Total Rooms</label>
+            <input id="totalRooms" type="number" formControlName="totalRooms" [ngClass]="{'invalid': houseeditForm.get('totalRooms')?.touched && houseeditForm.get('totalRooms')?.invalid}">
+          </div>
+
+          <!--<div class="form-group">
+            <label for="booked">Initial Booking Status</label>
+            <select id="booked" formControlName="booked">
+              <option [ngValue]="false">Vacant (Available to Rent)</option>
+              <option [ngValue]="true">Booked / Occupied</option>
+            </select>
+          </div>-->
+
+          <div class="form-group">
+            <label for="legalDocuments">Legal Documents (Comma-separated)</label>
+            <input id="legalDocuments" type="text" formControlName="legalDocuments" placeholder="property_deed.pdf, tax_registration.pdf">
+          </div>
+
+          <div class="form-group full-width">
+            <label for="description">Detailed Property Description</label>
+            <textarea 
+              id="description" 
+              formControlName="description" 
+              placeholder="Describe the luxury finishes, included services, and special features of the surroundings..."
+              [ngClass]="{'invalid': houseeditForm.get('description')?.touched && houseeditForm.get('description')?.invalid}"></textarea>
+            <div *ngIf="houseeditForm.get('description')?.touched && houseeditForm.get('description')?.invalid" class="error-text">
+              The description is required for public catalog listing purposes.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="actions-panel">
+          <button type="submit" class="btn-submit" [disabled]=" isSubmitting">
+            {{ isSubmitting ? 'Uploading Data & File...' : 'Edit House Element' }}
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="visual-container">
+      <img 
+        [src]="modernHouseDisplayImage" 
+        alt="Modern Premium Architectural House Render" 
+        class="house-image"
+        (error)="modernHouseDisplayImage = 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80'">
+      <div class="image-overlay-text">
+        <h3>RentControl Enterprise</h3>
+        <p>Ensuring relational data and multipart document consistency between your Angular SPA components and the transactional MongoDB cluster via Multer.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+

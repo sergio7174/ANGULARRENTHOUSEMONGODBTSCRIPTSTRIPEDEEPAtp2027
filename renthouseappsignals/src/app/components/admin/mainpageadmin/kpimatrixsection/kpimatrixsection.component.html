@@ -1,0 +1,86 @@
+<!-- renthouseappsignals/src/app/components/admin/mainpageadmin/kpimatrixsection/kpimatrixsection.component.html -->
+<section class="kpi-matrix-section">
+    <div class="kpi-grid">
+      
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-primary">
+          <i class="bi bi-house-door-fill"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ AllHousesNumber }}</h3>
+          <span class="kpi-label">Total Properties</span>
+        </div>
+      </div>
+
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-success">
+          <i class="bi bi-file-earmark-check-fill"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ stats()?.activeContracts }}</h3>
+          <span class="kpi-label">Active Contracts</span>
+        </div>
+      </div>
+
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-warning">
+          <i class="bi bi-currency-dollar"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ stats()?.incomingFunds | currency:'USD':'symbol':'1.2-2' }}</h3>
+          <span class="kpi-label">Incoming Funds</span>
+        </div>
+      </div>
+
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-danger">
+          <i class="bi bi-tools"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ stats()?.maintenanceRequests }}</h3>
+          <span class="kpi-label">Maintenance Req.</span>
+        </div>
+      </div>
+
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-info">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ stats()?.activeUsersCount }}</h3>
+          <span class="kpi-label">Active Users</span>
+        </div>
+      </div>
+
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-indigo">
+          <i class="bi bi-person-badge"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ stats()?.tenants }}</h3>
+          <span class="kpi-label">Active Tenants</span>
+        </div>
+      </div>
+
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-purple">
+          <i class="bi bi-person-workspace"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ stats()?.owners }}</h3>
+          <span class="kpi-label">Active Owners</span>
+        </div>
+      </div>
+
+      <div class="glass-kpi-card">
+        <div class="kpi-icon-wrapper text-pink">
+          <i class="bi bi-shield-lock-fill"></i>
+        </div>
+        <div class="kpi-data">
+          <h3 class="kpi-value">{{ stats()?.admins }}</h3>
+          <span class="kpi-label">Active Admins</span>
+        </div>
+      </div>
+
+    </div>
+  </section>

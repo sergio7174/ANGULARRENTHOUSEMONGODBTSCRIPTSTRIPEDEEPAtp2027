@@ -1,0 +1,14 @@
+.main {
+
+
+    background-color: burlywood; 
+    height: 43em;
+    height: 110%;
+    
+
+     @media (max-width: 760px) 
+    { 
+      height: 64em;
+      height: 110% !important;
+    }
+}

@@ -1,0 +1,230 @@
+.main {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            height: 70em !important;
+            padding-bottom: 10em !important;
+
+       @media (max-width: 760px) {
+          
+            display: flex;
+            flex-direction: column;
+            justify-content:center !important;
+           
+          
+         }     
+
+}
+
+.img-fluid {
+    max-width: 100%;
+    margin-left: 2em;
+    margin-top: 3em;
+    height: 46em; 
+    @media (max-width: 760px) {
+          height: 100%;
+          max-width: 60%;
+         }
+  }
+  .window {
+
+    border-color: #797878;
+    height: 70em !important ;
+    height: 100% !important ;
+  
+    
+
+    @media (max-width: 760px) 
+    { 
+     margin-top: -2em !important;
+     height: 90em !important ;
+     width: 110% !important;
+      
+    }
+   
+  }
+  .window .nav_logo-name {
+    font-size: 26px;
+    
+  }
+
+  .header-register {
+
+     text-align: center;
+     @media (max-width: 760px) 
+    { 
+     
+       
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+    }
+
+  }
+  .window .formRegister .input {
+    border: none;
+    background-color: #ffffff;
+    color: #000000;
+    transition: all 0.2s ease-in-out;
+  }
+  .window .formRegister .input:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  .window .btnRegister {
+    border:#000000;
+    background-color: #003262;
+    color: white;
+    font-size: 1.2em;
+    font-weight: bolder;
+    box-shadow: 1px 0 10px #181717;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .btnGoBack {
+    border:#000000;
+    background-color: #e60a3a;
+    color: #f7f4f4;
+    font-size: 1.2em;
+    font-weight: bolder;
+    box-shadow: 1px 0 10px #181717;
+    transition: all 0.2s ease-in-out;
+  }
+  #btnRegister:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  #btnRegister:hover {
+    background-color: #3e5e7c !important;
+    border-color: #131212 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    color: #ffffff !important;
+  }
+  
+  .form-control { 
+    
+    width: 60% !important;     
+    
+    @media (max-width: 760px) { 
+   width: 80% !important; }
+}
+
+  .btnRegister { @media (max-width: 760px) { 
+    width: 70% !important; }}
+  
+  .form-control { @media (max-width: 760px) { 
+   width: 100%; height: 50em; }}
+
+  .btnLogin { @media (max-width: 760px) { 
+    width: 70% !important; }}
+
+  .windowsSSheight { 
+    
+       background-color: #BEBFC5;
+    
+    @media (max-width: 760px) { 
+
+     
+      display: flex;
+      flex-direction: column;
+      justify-content:flex-start;
+      overflow-wrap: anywhere;
+      overflow-y: scroll;
+      overflow-x: scroll;
+
+     
+     
+    }}
+
+    .container { @media (max-width: 760px) { 
+
+        height: 90em !important;
+    }}
+
+    .input-email {
+
+               height: 2.8em !important;
+               border-radius: 5px;
+               @media (max-width: 760px) { width: 50%; }
+}
+
+.password-block ,.email-block {
+
+       @media (max-width: 760px) { 
+
+        display: flex;
+        flex-direction: column;
+        justify-content:flex-start;
+        align-items: center;
+       
+
+        }
+}
+
+.p-password {
+
+           @media (max-width: 760px) { 
+
+          max-width: 6em !important;
+          overflow: hidden;
+       
+
+        }
+
+}
+
+.input-group-block{
+
+    display: flex;
+    flex-direction: column;
+    justify-content:space-around;
+    align-items: center;
+
+   @media (max-width: 760px) { 
+                               display: flex;
+                               flex-direction: column;
+                               justify-content:center;
+                               align-items: center; }
+
+}
+
+/*** to show every input with its label on one line row***/
+.row-input-line {
+
+               display: flex;
+               flex-direction: row;
+               justify-content:space-between;
+               max-height: 6em !important;
+   
+               @media (max-width: 760px) { 
+                               display: flex;
+                               flex-direction: column;
+                               justify-content:center;
+                               align-items: center; }
+
+}
+.show-error-input {
+
+       text-align: right;
+       margin-top: -1em;
+       @media (max-width: 760px) { 
+                                   text-align: center;                           
+    }
+}
+
+.imagePreviewSelected {
+
+    margin: 1em; 
+    height: 6em; 
+    width: 6em;
+    margin-top: 0.1em;
+    @media (max-width: 760px) { 
+                                height: 60%; 
+                                width: 40%;
+                                margin-top: 1em;
+                                align-items: center;                         
+    }
+}
+

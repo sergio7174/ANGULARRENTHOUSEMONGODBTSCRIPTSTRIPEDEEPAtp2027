@@ -1,0 +1,110 @@
+<!-- Start of Rented Card Panel ----------------------------------------->
+<!-- renthouseappsignals/src/app/components/owner/ownermainpage/ownermainpagesecright/ownermainpagesecright.component.html -->      
+<section class="flex-column-container rented-card-panel">
+      <div class="search-toolbar">
+         <input [(ngModel)]="searchQuery" placeholder="City..." class="search-input">
+      </div>
+      <div class="container-title-bar">
+          <h2 style="text-align: center;">{{ rentedTitle }}</h2>
+      </div>  
+      <div class="scrollable-cards-viewport"> 
+        <div class="empty-state-fallback" *ngIf="this.isEmptyState===false" >    
+            <p>No active rental contracts signed under your account parameters yet.</p>
+        </div>
+        <div class="cards-responsive-grid singles-column" *ngIf="bookedtruehouses.length > 0">
+            <article class="property-item-card lease-active" *ngFor="let asset of paginatedRentedHousesByOwnerId">
+              <div class="card-image-wrapper">
+                <img 
+                  [src]="getHouseImageUrl(asset.image)"
+                  alt="Leased House Element Snapshot"
+                  (error)="asset.image = ''">
+                <span class="badge-status status-booked" *ngIf="isApproved(asset.approvalStatus)">Rented</span>
+                <span class="badge-status status-booked" *ngIf="isNotApplied(asset.approvalStatus)">Not Applied</span>
+              </div>
+
+              <div class="card-body-content">
+                <div class="card-row-header">
+                  <h3 class="house-identity-code">House Code: {{ asset.houseCode }}</h3>
+                </div>
+                <span class="rent-price-tag payment-highlight">House Rent price: {{ asset.RentPrice | currency:'USD' }}
+                </span>
+                <p class="location-geography">{{ asset.city }}, {{ asset.state }}</p>
+                
+                <div class="movetoleftdirection" *ngIf="!isApproved(asset.approvalStatus)">
+                  <div class="structural-amenities">
+                     <span>OwnerChecked: {{ asset.ownerChecked }}</span>
+                   </div>
+               
+                   <div class="">
+                      <button type="button" class="btn-general btn-maintenance" (click)="ChangeHouseCheckedStatus(asset._id, asset.RentPrice)">
+                      ⚙ Change Status
+                     </button>
+                   </div>
+                  </div>
+                        
+                <div class="card-action-footer" *ngIf="asset.maintenaceRequest; else noMaintenance">
+                  <h6 class="location-geography" >
+                     Maintenance Request: {{ asset.maintenaceRequest }}
+                  </h6>
+                   <div>
+                     <h6 style="color: white; margin-bottom: 4em;">Change Maintenance Request Status for: </h6>
+                  </div>
+                  <div class="section-buttons-change-maint-req-status">
+
+                  <button type="button" class="btn-mant-request" (click)="changeMaintReqStatus(asset._id, 'In Progress')">
+                    ⚙ 'In Progress'
+                  </button>
+                  <button type="button" class="btn-mant-request" (click)="changeMaintReqStatus(asset._id, 'Resolved')">
+                    ⚙ 'Resolved'
+                  </button>
+                  <button type="button" class="btn-mant-request" (click)="changeMaintReqStatus(asset._id, 'Rejected')">
+                    ⚙ 'Rejected'
+                  </button>
+                 </div>
+                
+                </div>
+                <ng-template #noMaintenance>
+                  <p class="location-geography">No maintenance request submitted.</p>
+                </ng-template>
+               <!---- Section For been showing LeftDays Parameter --------------->
+                <div class="card-action-footer" *ngIf="asset.leftdays;">
+                  <h6 class="location-geography" >
+                     Left Days: {{ asset.leftdays }}
+                  </h6>
+                </div>
+               <!---- Section For been showing LeftDays Parameter block end ----->
+               <!---- Section For been showing initialAmountToPay Parameter ----->
+                <div class="card-action-footer" *ngIf="asset.initialAmountToPay">
+                  <h6 class="location-geography" >
+                     Amnount to pay: {{ asset.initialAmountToPay }} , This Month
+                  </h6>
+                </div>
+               <!-- Section For been showing initialAmountToPay Parameter block end -->
+               <!---- Section For been showing lastPaymentDate Parameter ----->
+                <div class="card-action-footer" *ngIf="asset.lastPaymentDate">
+                  <h6 class="location-geography" >
+                     Last Payment Date: {{ asset.lastPaymentDate |date: 'shortDate' }}
+                  </h6>
+                </div>
+               <!-- Section For been showing lastPaymentDate Parameter block end -->
+              <!---- Section For been showing lastPaymentStatus Parameter ----->
+                <div class="card-action-footer" *ngIf="asset.lastPaymentStatus">
+                  <h6 class="location-geography" >
+                     Last Payment Status: {{ asset.lastPaymentStatus }}
+                  </h6>
+                </div>
+               <!-- Section For been showing lastPaymentStatus Parameter block end -->
+              <!---- Section For been showing bookedAt Parameter ----->
+                <div class="card-action-footer" *ngIf="asset.bookedAt">
+                  <h6 class="location-geography" >
+                     Booked At: {{ asset.bookedAt |date: 'shortDate' }}
+                  </h6>
+                </div>
+               <!-- Section For been showing bookedAt Parameter block end -->
+              
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+

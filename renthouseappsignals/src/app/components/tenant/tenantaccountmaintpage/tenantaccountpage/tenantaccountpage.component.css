@@ -1,0 +1,75 @@
+.tenant-account-wrapper {
+	min-height: 100vh;
+    min-width: 130%;
+	background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750') 
+	no-repeat center/cover;
+	background: url('/images/tenant/tenantbackground.jpg|') 
+	no-repeat center/cover;
+	color: white;
+	padding: 40px;
+}
+
+.blur-overlay {
+	background: rgba(0, 0, 0, 0.7);
+	backdrop-filter: blur(10px);
+	padding: 30px;
+	border-radius: 20px;
+}
+
+.account-header {
+	display: flex;
+	justify-content:center;
+	align-items: center;
+	margin-bottom: 30px;
+}
+
+.financial-summary{
+
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+}
+
+
+
+
+.table-viewport {
+	overflow-y: auto;
+	max-height: 400px;
+	margin-bottom: 40px;
+	background: rgba(0, 0, 0, 0.3);
+	padding: 20px;
+	border-radius: 15px;
+}
+
+.account-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.account-table th,
+.account-table td {
+	padding: 15px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	text-align: left;
+}
+
+.status-badge {
+	padding: 5px 10px;
+	border-radius: 5px;
+	background: #374151;
+	font-size: 0.8rem;
+}
+
+.btn-link {
+	color: #60a5fa;
+	cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+	.account-header {
+		flex-direction: column;
+		gap: 20px;
+	}
+}

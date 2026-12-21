@@ -1,0 +1,67 @@
+
+    <header id="header" class="header sticky-top">
+       
+        <!---- All group div ------------------------------------------->  
+        <div class="topbar d-flex align-items-center justify-content-around flex-wrap">
+           
+              
+              <!---- logo image Block ----------------------------------->
+              
+                <div>
+                    <img src="/images/logo/rental-logo03.png" alt="Logo" class="imagelogo"/>
+                </div>       
+                
+          
+                  <div class="d-flex flex-row justify-content-center align-items-center">
+           
+              </div>              
+                <div *ngIf="OwnerName || TenantName || AdminName" style="margin-top: -0.9em;"> 
+                  <button  (click)="logout()" class="btn btn-danger" >
+                   Sign out
+                  </button>
+                  
+                </div>
+              
+               <div *ngIf="IsAdmin">
+                 <div class="admin" style="color: white; margin-top: -0.7em; margin-left: 2em;   
+                                     font-size: 1.2em; font-weight:400;">Wellcome: {{AdminName}}
+                 </div>
+                 <div>
+                   <img [src]= 'photo' width="50em" height="50em" class="rounded" />
+                 </div>
+               </div>
+
+               <div *ngIf="IsOwner">
+                 <div class="admin" style="color: white; margin-top: -0.7em; margin-left: 2em;   
+                                     font-size: 1.2em; font-weight:400;">Wellcome: {{OwnerName}}
+                 </div>
+                 <div>
+                   <img [src]= 'photo'  class="rounded imagelogo" />
+                 </div>
+               </div>
+
+               <div *ngIf="IsTenant">
+                 <div class="admin" style="color: white; margin-top: -0.7em; margin-left: 2em;   
+                                     font-size: 1.2em; font-weight:400;">Wellcome: {{TenantName}}
+                 </div>
+                 <div>
+                 <img [src]= 'photo' width="50em" height="50em" class="rounded" />
+               </div>
+               </div>
+
+
+               
+       
+          
+      <!----- Cart Group Block End ------------------------->
+      
+              <div class="social-links d-none d-md-flex align-items-center" id="social-links">
+                <a href="#" class="twitter"><ng-icon name="bootstrapTwitter" size="26px" /></a>
+                <a href="#" class="facebook"><ng-icon name="bootstrapFacebook" size="26px" /></a>
+                <a href="#" class="instagram"><ng-icon  name="bootstrapInstagram" size="26px" /></a>
+                <a href="#" class="linkedin"><ng-icon name="bootstrapLinkedin" size="26px" /></a>
+              </div>
+            
+          </div> <!---- All group div End Block  ------------------------------------------> 
+        </header>
+   

@@ -1,0 +1,64 @@
+<!-- Floating Action Button -->
+    <button
+      type="button"
+      class="agent-fab"
+      [class.agent-fab--active]="isOpen()"
+      (click)="toggle()"
+      [attr.aria-expanded]="isOpen()"
+      aria-label="Open AI Rental Assistant"
+    >
+      <span class="agent-fab__icon" aria-hidden="true">
+        @if (isOpen()) {
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 17l.9 2.1L8 20l-2.1.9L5 23l-.9-2.1L2 20l2.1-.9L5 17z" />
+          </svg>
+        }
+      </span>
+
+      <span class="agent-fab__label">
+        {{ isOpen() ? 'Close Assistant' : label() }}
+      </span>
+
+      @if (pendingCount() > 0 && !isOpen()) {
+        <span class="agent-fab__badge" [attr.aria-label]="pendingCount() + ' pending approvals'">
+          {{ pendingCount() }}
+        </span>
+      }
+    </button>
+
+    <!-- Backdrop + Slide-over Modal Drawer -->
+    @if (isOpen()) {
+      <div class="agent-backdrop" (click)="close()"></div>
+
+      <aside
+        class="agent-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="AI Rental Assistant"
+      >
+        <header class="agent-drawer__header">
+          <div>
+            <h2 class="agent-drawer__title">{{ title() }}</h2>
+            <p class="agent-drawer__subtitle">{{ subtitle() }}</p>
+          </div>
+
+          <button
+            type="button"
+            class="agent-drawer__close"
+            (click)="close()"
+            aria-label="Close assistant panel"
+          >
+            ✕
+          </button>
+        </header>
+
+        <div class="agent-drawer__body">
+          <app-agent-hitl-panel [role]="role()" />
+        </div>
+      </aside>
+    }

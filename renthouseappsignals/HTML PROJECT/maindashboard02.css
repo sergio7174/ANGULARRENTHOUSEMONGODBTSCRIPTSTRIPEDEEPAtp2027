@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('meanDasboard01a.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+}
+
+.btn-acceder {
+    border: 1px solid #a3ff00;
+    color: #a3ff00;
+    padding: 8px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 5%;
+}
+
+.content-wrapper {
+    text-align: center;
+    max-width: 1000px;
+}
+
+.badge {
+    background: rgba(163, 255, 0, 0.15);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13px;
+    display: inline-block;
+    margin-bottom: 25px;
+    border: 1px solid rgba(163, 255, 0, 0.3);
+}
+
+.badge span {
+    color: #a3ff00;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 60px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #a3ff00;
+}
+
+.description {
+    font-size: 18px;
+    color: rgba(255,255,255,0.9); /* Increased opacity for more intense white */
+    margin: 0 auto 45px;
+    max-width: 700px;
+}
+
+.portal-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 25px;
+    border-radius: 12px;
+    min-width: 250px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: center; /* Centering the labels and descriptions */
+}
+
+.card-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+}
+
+.card-btn h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.card-btn p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.95); /* More intense white for description */
+    line-height: 1.4;
+}
+
+footer {
+    padding: 40px 8%;
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-item h4 {
+    font-size: 28px;
+    color: #a3ff00;
+}
+
+.stat-item p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+}

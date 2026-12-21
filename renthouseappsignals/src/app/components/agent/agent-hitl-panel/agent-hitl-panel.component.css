@@ -1,0 +1,324 @@
+:host {
+  --hitl-bg: #ffffff;
+  --hitl-surface: #f8fafc;
+  --hitl-surface-alt: #f1f5f9;
+  --hitl-border: #cbd5e1;
+  --hitl-text: #0f172a;
+  --hitl-muted: #475569;
+  --hitl-primary: #0f766e;
+  --hitl-primary-hover: #115e59;
+  --hitl-warn-bg: #fffbeb;
+  --hitl-warn-border: #f59e0b;
+  --hitl-warn-text: #92400e;
+  --hitl-danger-bg: #fef2f2;
+  --hitl-danger-border: #ef4444;
+  --hitl-danger-text: #991b1b;
+  --hitl-radius: 10px;
+  --hitl-gap: 1rem;
+
+  display: block;
+  color: var(--hitl-text);
+  font-family: inherit;
+}
+
+section[aria-label='HouseRenting Agent HITL Workflow'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hitl-gap);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: var(--hitl-bg);
+  border: 1px solid var(--hitl-border);
+  border-radius: var(--hitl-radius);
+  box-sizing: border-box;
+}
+
+section[aria-label='HouseRenting Agent HITL Workflow'] *,
+section[aria-label='HouseRenting Agent HITL Workflow'] *::before,
+section[aria-label='HouseRenting Agent HITL Workflow'] *::after {
+  box-sizing: border-box;
+}
+
+/* --- Run Start Form --- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--hitl-surface);
+  border: 1px solid var(--hitl-border);
+  border-radius: calc(var(--hitl-radius) - 2px);
+}
+
+form > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: end;
+}
+
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--hitl-muted);
+  margin-bottom: 0.25rem;
+}
+
+textarea,
+input[type='text'],
+input[type='date'],
+input[type='number'] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.925rem;
+  line-height: 1.4;
+  color: var(--hitl-text);
+  background: var(--hitl-bg);
+  border: 1px solid var(--hitl-border);
+  border-radius: 6px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 3.5rem;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+  border-color: var(--hitl-primary);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+textarea:disabled,
+input:disabled {
+  background: var(--hitl-surface-alt);
+  color: var(--hitl-muted);
+  cursor: not-allowed;
+}
+
+/* --- Shared Buttons --- */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+form button[type='submit'] {
+  align-self: flex-start;
+  background: var(--hitl-primary);
+  color: #ffffff;
+}
+
+form button[type='submit']:hover:not(:disabled) {
+  background: var(--hitl-primary-hover);
+}
+
+/* --- Pending Approvals Queue --- */
+div[aria-label='Pending Approvals Queue'] {
+  padding: 1rem;
+  background: var(--hitl-surface);
+  border: 1px solid var(--hitl-border);
+  border-radius: calc(var(--hitl-radius) - 2px);
+}
+
+div[aria-label='Pending Approvals Queue'] > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+div[aria-label='Pending Approvals Queue'] h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+div[aria-label='Pending Approvals Queue'] > div:first-child button {
+  background: var(--hitl-bg);
+  color: var(--hitl-text);
+  border-color: var(--hitl-border);
+}
+
+div[aria-label='Pending Approvals Queue'] > div:first-child button:hover:not(:disabled) {
+  background: var(--hitl-surface-alt);
+}
+
+div[aria-label='Pending Approvals Queue'] ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+div[aria-label='Pending Approvals Queue'] li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--hitl-bg);
+  border: 1px solid var(--hitl-border);
+  border-radius: 6px;
+}
+
+div[aria-label='Pending Approvals Queue'] li button {
+  background: var(--hitl-surface);
+  color: var(--hitl-primary);
+  border-color: var(--hitl-primary);
+  padding: 0.4rem 0.75rem;
+}
+
+div[aria-label='Pending Approvals Queue'] li button:hover:not(:disabled) {
+  background: var(--hitl-primary);
+  color: #ffffff;
+}
+
+/* --- Error Banner --- */
+div[role='alert'] {
+  padding: 0.75rem 1rem;
+  background: var(--hitl-danger-bg);
+  color: var(--hitl-danger-text);
+  border: 1px solid var(--hitl-danger-border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* --- HITL Approval Card --- */
+div[role='region'][aria-label='Human Approval Required'] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--hitl-warn-bg);
+  border: 1px solid var(--hitl-warn-border);
+  border-left: 4px solid var(--hitl-warn-border);
+  border-radius: calc(var(--hitl-radius) - 2px);
+}
+
+div[role='region'][aria-label='Human Approval Required'] h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--hitl-warn-text);
+}
+
+div[role='region'][aria-label='Human Approval Required'] p {
+  margin: 0;
+}
+
+div[role='region'][aria-label='Human Approval Required'] > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+div[role='region'][aria-label='Human Approval Required'] > div:last-child button:first-child {
+  background: var(--hitl-primary);
+  color: #ffffff;
+}
+
+div[role='region'][aria-label='Human Approval Required'] > div:last-child button:first-child:hover:not(:disabled) {
+  background: var(--hitl-primary-hover);
+}
+
+div[role='region'][aria-label='Human Approval Required'] > div:last-child button:last-child {
+  background: var(--hitl-bg);
+  color: var(--hitl-danger-text);
+  border-color: var(--hitl-danger-border);
+}
+
+div[role='region'][aria-label='Human Approval Required'] > div:last-child button:last-child:hover:not(:disabled) {
+  background: var(--hitl-danger-bg);
+}
+
+/* --- Run Status, Step Traces & Output --- */
+section[aria-label='HouseRenting Agent HITL Workflow'] > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--hitl-surface);
+  border: 1px solid var(--hitl-border);
+  border-radius: calc(var(--hitl-radius) - 2px);
+}
+
+section[aria-label='HouseRenting Agent HITL Workflow'] h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+ol {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+ol li {
+  padding: 0.45rem 0.65rem;
+  background: var(--hitl-bg);
+  border: 1px solid var(--hitl-border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+pre {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--hitl-bg);
+  border: 1px solid var(--hitl-border);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --- Responsive Breakpoints --- */
+@media (max-width: 768px) {
+  form > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  section[aria-label='HouseRenting Agent HITL Workflow'] {
+    padding: 0.75rem;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  form > div {
+    grid-template-columns: 1fr;
+  }
+
+  form button[type='submit'],
+  div[role='region'][aria-label='Human Approval Required'] > div:last-child button {
+    width: 100%;
+  }
+}

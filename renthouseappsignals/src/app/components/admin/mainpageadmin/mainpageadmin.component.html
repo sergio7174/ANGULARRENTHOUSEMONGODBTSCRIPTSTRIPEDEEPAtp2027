@@ -1,0 +1,26 @@
+@if (loading()) {
+    <div class="loading-spinner">Loading stats...</div>
+  }
+
+  @if (error()) {
+    <div class="error-msg">{{ error() }}</div>
+  }
+
+<div class="admin-dashboard-wrapper">
+  <header class="dashboard-header animate-fade-in">
+    <h1 class="main-title">Admin Dashboard</h1>
+    <p class="subtitle">RentControl Real-Time Property & System Metrics Ecosystem</p>
+  </header>
+
+  <app-kpimatrixsection></app-kpimatrixsection>
+
+  <section class="dashboard-split-layout">
+    <app-recently-added-bookings></app-recently-added-bookings>
+    
+
+    <div class="split-column maintenance-column">
+      <app-maint-req-pipeline></app-maint-req-pipeline>
+    </div>
+
+  </section>
+</div>

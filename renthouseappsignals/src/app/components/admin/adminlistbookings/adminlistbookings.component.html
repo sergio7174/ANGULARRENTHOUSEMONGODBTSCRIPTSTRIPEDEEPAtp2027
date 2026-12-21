@@ -1,0 +1,89 @@
+   <!-- renthouseappsignals/src/app/components/admin/adminlistbookings/adminlistbookings.component.html -->  
+<div class="admin-dashboard-wrapper">
+  <div class="overlay"></div>
+  
+  <div class="main-container">
+    <header class="dashboard-header">
+      <h1>List Bookings - Administrator</h1>
+    </header>
+
+    <section class="search-panel">
+      <div class="search-grid">
+        <div class="form-group">
+          <label>House Code</label>
+          <input type="text" [ngModel]="searchHouseCode()" (ngModelChange)="searchHouseCode.set($event); currentPage.set(1)" placeholder="Ex: H101">
+        </div>
+        <!--<div class="form-group">
+          <label>Owner</label>
+          <input type="text" [ngModel]="searchOwner()" (ngModelChange)="searchOwner.set($event); currentPage.set(1)" placeholder="Owner Name">
+        </div>
+        <div class="form-group">
+          <label>Tenant</label>
+          <input type="text" [ngModel]="searchTenant()" (ngModelChange)="searchTenant.set($event); currentPage.set(1)" placeholder="Tenant Name">
+        </div>-->
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" [ngModel]="searchCity()" (ngModelChange)="searchCity.set($event); currentPage.set(1)" placeholder="Ex: Los Angeles">
+        </div>
+        <div class="form-group">
+          <label>Owner Checked</label>
+          <select [ngModel]="searchOwnerChecked()" (ngModelChange)="searchOwnerChecked.set($event); currentPage.set(1)">
+            <option value="all">All</option>
+            <option value="true">Checked</option>
+            <option value="false">Unchecked</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Approval Status</label>
+          <select [ngModel]="searchApprovalStatus()" (ngModelChange)="searchApprovalStatus.set($event); currentPage.set(1)">
+            <option value="all">All Statuses</option>
+            <option value="approved">Approved</option>
+            <option value="pending">Pending</option>
+            <option value="rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-scroll-container">
+      <div class="booking-flex-grid">
+        <div class="booking-card" *ngFor="let item of paginatedBookings()">
+          <div class="card-img-wrapper">
+            <img [src]="baseUrl+item?.image || 'assets/fallback-house.jpg'" alt="House Image">
+            <span class="price-tag">${{ item?.RentPrice }} / mo</span>
+          </div>
+
+          <div class="card-content">
+            <div class="card-header-row">
+              <h3>Code: {{ item?.houseCode }}</h3>
+              <span class="badge" [ngClass]="item?.booked ? 'booked' : 'available'">
+                {{ item?.booked ? 'Booked' : 'Available' }}
+              </span>
+            </div>
+
+            <p><strong>Location:</strong> {{ item?.city }}, {{ item?.state }}</p>
+            <p><strong>Rooms:</strong> {{ item?.totalRooms }}</p>
+            <p><strong>Owner Status:</strong> {{ item?.ownerChecked ? 'Verified' : 'Unverified' }}</p>
+
+            <div class="status-footer">
+              <span class="approval-text font-weight-bold" [attr.data-status]="item?.approvalStatus">
+                Status: {{ item?.approvalStatus }}
+              </span>
+              <button class="btn-delete" (click)="deleteBooking(item?.houseCode ?? '')">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-records" *ngIf="paginatedBookings().length === 0">
+          <p>No bookings found matching criteria.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pagination-container">
+      <button class="btn-page" [disabled]="currentPage() === 1" (click)="changePage(currentPage() - 1)">Previous</button>
+      <span class="page-info">Page {{currentPage()}} of {{totalPages()}}</span>
+      <button class="btn-page" [disabled]="currentPage() === totalPages()" (click)="changePage(currentPage() + 1)">Next</button>
+    </footer>
+  </div>
+</div>

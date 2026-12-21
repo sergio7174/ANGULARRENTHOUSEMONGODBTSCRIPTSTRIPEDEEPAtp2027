@@ -1,0 +1,74 @@
+   <!-- renthouseappsignals/src/app/components/admin/adminmaintenancereqlist/adminmaintenancereqlist.component.html -->  
+<div class="admin-dashboard-wrapper">
+  <div class="overlay"></div>
+  
+  <div class="main-container">
+    <header class="dashboard-header">
+      <h1>Maintenance Requests List - Administrator</h1>
+    </header>
+
+    <section class="search-panel">
+      <div class="search-grid">
+        <div class="form-group">
+          <label>Filter by House Code</label>
+          <input type="text" [ngModel]="searchhouseCode()" (ngModelChange)="searchhouseCode.set($event); currentPage.set(1)" placeholder="Ex: H-402">
+        </div>
+        <div class="form-group">
+          <label>Filter by City Area</label>
+          <input type="text" [ngModel]="searchCity()" (ngModelChange)="searchCity.set($event); currentPage.set(1)" placeholder="Ex: San Francisco">
+        </div>
+      </div>
+    </section>
+
+    <section class="table-scroll-container">
+      <table class="modern-flex-table">
+        <thead>
+          <tr>
+            <th>House Code</th>
+            <th>State</th>
+            <th>City</th>
+            <th>Detailed Maintenance Request</th>
+            <th>Execution Status</th>
+            <th>Administrative Operations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of paginatedRequests()">
+            <td data-label="House Code" class="highlight-code-cell">{{ item?.houseCode }}</td>
+            <td data-label="State">{{ item?.state }}</td>
+            <td data-label="City">{{ item?.city }}</td>
+            <td data-label="Request Description" class="text-description-cell">
+              {{ item?.maintenaceRequest }}
+            </td>
+            <td data-label="Execution Status">
+              <span class="badge" [ngClass]="(item?.maintenaceRequestStatus|| 'None').toLowerCase().replace(' ', '-')">
+                {{ item?.maintenaceRequestStatus }}
+              </span>
+            </td>
+            <td data-label="Administrative Operations">
+              <button class="btn-delete" (click)="deleteRequest(item._id)">
+                Delete
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="paginatedRequests().length === 0">
+            <td colspan="6" class="no-records">
+              No active maintenance request documents found matching criteria.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="pagination-container">
+      <button class="btn-page" [disabled]="currentPage() === 1" (click)="changePage(currentPage() - 1)">
+        Previous
+      </button>
+      <span class="page-info">Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <button class="btn-page" [disabled]="currentPage() === totalPages()" (click)="changePage(currentPage() + 1)">
+        Next
+      </button>
+    </footer>
+  </div>
+</div>

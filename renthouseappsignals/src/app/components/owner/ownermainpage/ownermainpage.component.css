@@ -1,0 +1,85 @@
+/* Container Background Wrapper Definition */
+.owner-dashboard-wrapper {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Glassmorphism Dark Layer Configuration */
+.blur-overlay {
+    width: 100%;
+    min-height: 100vh;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Header Panel Blocks */
+.dashboard-header-panel {
+    max-width: 1600px;
+    margin: 0 auto 30px auto;
+    color: #ffffff;
+}
+
+.dashboard-header-panel h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin: 0 0 6px 0;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.panel-meta-subtitle {
+    color: #cbd5e1;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Master Workspace Core Structure (CSS3 Flexbox Split Layout Axis) */
+.workspace-flex-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    max-width: 1600px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+
+/* ==========================================================================
+   MEDIA QUERIES (CSS3 Media Rules for Fluid Layout Responsiveness)
+   ========================================================================== */
+
+/* Split Screens Viewports - Shrinking layouts to double cards arrangement rules */
+@media (max-width: 1400px) {
+    .cards-responsive-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Laptop Small/Tablets Transition Layer: Break flex-row into block stacks */
+@media (max-width: 1024px) {
+    .workspace-flex-grid {
+        flex-direction: column;
+    }
+    .catalog-card-panel, .rented-card-panel {
+        width: 100%;
+        flex: none;
+    }
+    .cards-responsive-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .singles-column {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

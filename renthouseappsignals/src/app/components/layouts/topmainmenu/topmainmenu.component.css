@@ -1,0 +1,41 @@
+ body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .navbar-custom {
+            background-color: lightgrey !important;
+            width: 100%;
+            padding: 1rem 0;
+        }
+
+        /* Perfectly centering the nav list */
+        .navbar-collapse {
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar-nav {
+            display: flex;
+            flex-direction: row;
+            gap: 3rem; /* Spacing between options */
+            align-items: center;
+            @media (max-width: 575px) { 
+                flex-direction: column !important; 
+                margin-top: 1em;
+                margin-bottom: 1em;
+            }
+        }
+
+        .nav-link {
+            color: black !important;
+            font-size: 1.1rem;
+            font-weight: 500;
+            padding: 0 !important; /* Reset default padding */
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: blue !important;
+            border-bottom: 2px solid blue !important;
+        }

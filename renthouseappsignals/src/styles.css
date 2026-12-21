@@ -1,0 +1,26 @@
+/* You can add global styles to this file, and also import other style files */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+/* regular style toast*/
+@import 'ngx-toastr/toastr';
+
+body { font-family: 'Nunito', italic; }
+:root {
+  --background-color: #af8d5a; /* global scope */
+}
+
+/* You can add global styles to this file, and also import other style files */
+/*=================
+ Basic Setup
+===================*/
+
+
+:root {
+    --paragraph-color: #707070;
+    --main-color: #C53423;
+    --title-color: #252525;
+  }
+
+input.valid  {border: solid green;}
+input.invalid { border: solid red;}
