@@ -44,6 +44,7 @@
 
 ```
 ---
+```
 
 ## 📸 Screenshots
 
@@ -67,6 +68,7 @@
 
 <br>
 
+```
 ---
 
 ## 🔑 Key Features
